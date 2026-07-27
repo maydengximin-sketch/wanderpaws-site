@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>WanderPaws - Every Frame, Together.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css"/>
+  <script>tailwind.config={theme:{extend:{colors:{ivory:'#FAF8F5',gold:'#C8A469',ink:'#1A1A1A'},fontFamily:{serif:['Playfair Display','serif'],sans:['Inter','sans-serif'],hand:['Caveat','cursive']}}}}</script>
+  <style>
+    :root{--gold:#C8A469;--ink:#1A1A1A;--ivory:#FAF8F5;}
+    *,*::before,*::after{box-sizing:border-box;}
+    body{font-family:'Inter',sans-serif;background:var(--ivory);color:var(--ink);overflow-x:hidden;}
+    h1,h2,h3{font-family:'Playfair Display',serif;}
+    @media(hover:hover){body{cursor:none;}}
+    #cursor{position:fixed;pointer-events:none;z-index:9999;top:0;left:0;font-size:20px;transform:translate(-50%,-50%);transition:transform .08s;}
+    #navbar{position:fixed;top:0;left:0;right:0;z-index:200;transition:background .35s,box-shadow .35s;}
+    #navbar.solid{background:rgba(250,248,245,.96);backdrop-filter:blur(14px);box-shadow:0 1px 24px rgba(0,0,0,.06);}
+    .nav-btn{transition:color .2s;}.nav-btn.active{color:var(--gold);font-weight:600;}
+    #hero{position:relative;height:100vh;min-height:600px;overflow:hidden;}
+    #hero-bg{position:absolute;inset:0;background:url('pawsport-assets/travel-dongshan-sunset.jpg') center/cover no-repeat;transform:scale(1.07);will-change:transform;}
+    #hero-mask{position:absolute;inset:0;background:linear-gradient(170deg,rgba(4,2,0,.35) 0%,rgba(4,2,0,.1) 35%,rgba(4,2,0,.82) 100%);}
+    @keyframes floatUp{0%,100%{transform:translateY(0) rotate(var(--r,0deg));opacity:.35;}50%{transform:translateY(-18px) rotate(calc(var(--r,0deg)+8deg));opacity:.2;}}
+    .fpaw{position:absolute;pointer-events:none;animation:floatUp 5s ease-in-out infinite;}
+    .sr{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease;}
+    .sr.on{opacity:1;transform:none;}
+    .sr.d1{transition-delay:.1s;}.sr.d2{transition-delay:.22s;}.sr.d3{transition-delay:.36s;}.sr.d4{transition-delay:.5s;}
+    /* BA */
+    .ba-wrap{position:relative;border-radius:20px;overflow:hidden;cursor:col-resize;user-select:none;touch-action:none;}
+    .ba-before,.ba-after{position:absolute;inset:0;}
+    .ba-before img,.ba-after img{width:100%;height:100%;object-fit:cover;}
+    .ba-after{clip-path:inset(0 50% 0 0);}
+    .ba-line{position:absolute;top:0;bottom:0;width:2px;left:50%;transform:translateX(-50%);background:white;pointer-events:none;}
+    .ba-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:white;border-radius:40px;padding:7px 13px;font-size:11px;color:#333;font-weight:600;white-space:nowrap;box-shadow:0 3px 16px rgba(0,0,0,.18);}
+    .ba-tag{position:absolute;bottom:14px;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);color:white;font-size:11px;padding:4px 11px;border-radius:20px;font-weight:500;}
+    /* Gallery */
+    .gc{position:relative;overflow:hidden;border-radius:16px;}
+    .gc img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;display:block;}
+    .gc:hover img{transform:scale(1.06);}
+    .gc .pet-pop{position:absolute;bottom:-16px;right:14px;font-size:50px;opacity:0;transform:translateY(8px) rotate(-12deg);transition:all .4s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(1px 3px 8px rgba(0,0,0,.45));}
+    .gc:hover .pet-pop{opacity:1;bottom:12px;transform:rotate(5deg);}
+    .gc .loc-tag{position:absolute;top:11px;left:11px;background:rgba(0,0,0,.4);backdrop-filter:blur(4px);color:white;font-size:10px;padding:3px 9px;border-radius:20px;font-weight:500;opacity:0;transform:translateY(-4px);transition:all .25s ease .1s;}
+    .gc:hover .loc-tag{opacity:1;transform:none;}
+    /* Upload */
+    .dz{border:2px dashed #D4C4A8;transition:border-color .2s,background .2s;cursor:pointer;}
+    .dz:hover,.dz.ov{border-color:var(--gold);background:#FDF5E8;}
+    .sc{cursor:pointer;transition:all .15s;}.sc.active{background:var(--ink);color:white;border-color:var(--ink);}
+    .pc{transition:transform .2s,box-shadow .2s;}.pc:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.09);}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    .page-section{animation:fadeIn .35s ease;}
+    @keyframes spin{to{transform:rotate(360deg)}}.spin{display:inline-block;animation:spin .9s linear infinite;}
+    @keyframes walkCat{from{left:-80px}to{left:calc(100% + 80px)}}.wcat{position:fixed;bottom:72px;font-size:42px;animation:walkCat 2.6s ease-in-out;pointer-events:none;z-index:999;}
+    @keyframes confettiFall{from{opacity:1;transform:translateY(-8px) rotate(0)}to{opacity:0;transform:translateY(100vh) rotate(680deg)}}.cf{position:fixed;pointer-events:none;z-index:998;animation:confettiFall linear forwards;}
+    @keyframes thoughtIn{0%{opacity:0;transform:scale(.85) translateY(8px)}15%{opacity:1;transform:scale(1) translateY(0)}80%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}.thought-anim{animation:thoughtIn 5s ease forwards;}
+    /* Sunrise gradient */
+    .sunrise-grad{background:linear-gradient(135deg,#0D0500 0%,#1A0800 20%,#5C1A00 45%,#C8500A 65%,#E8880A 80%,#F5C842 100%);}
+    /* Destinations map */
+    .dest-map{
+      position:relative;min-height:580px;
+      background:radial-gradient(ellipse at 40% 60%,rgba(200,164,105,.12) 0%,transparent 55%),linear-gradient(160deg,#080E18,#0D1826);
+      overflow:hidden;
+    }
+    .dest-map::before{
+      content:'';position:absolute;inset:0;pointer-events:none;
+      background-image:
+        repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0,rgba(255,255,255,.04) 1px,transparent 1px,transparent 80px),
+        repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0,rgba(255,255,255,.04) 1px,transparent 1px,transparent 60px);
+    }
+    /* Polaroid cards */
+    .polaroid{
+      position:absolute;width:148px;background:white;
+      padding:8px 8px 32px;
+      box-shadow:0 6px 24px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3);
+      transform:rotate(var(--rot,0deg));
+      transition:transform .3s cubic-bezier(.34,1.56,.64,1),z-index .1s,box-shadow .3s;
+      cursor:pointer;z-index:1;
+    }
+    .polaroid:hover{transform:rotate(0deg) scale(1.12) !important;z-index:20;box-shadow:0 16px 48px rgba(0,0,0,.55);}
+    .polaroid img{width:100%;height:110px;object-fit:cover;display:block;}
+    .polaroid .p-label{text-align:center;font-size:9px;font-weight:600;color:#555;margin-top:6px;letter-spacing:.04em;text-transform:uppercase;font-family:'Caveat',cursive;font-size:13px;color:#333;}
+    .polaroid .p-coord{text-align:center;font-size:8px;color:#aaa;margin-top:2px;letter-spacing:.06em;}
+    /* Pin */
+    .pin{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50% 50% 50% 0;background:var(--gold);transform:translateX(-50%) rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.4);}
+    .pin::after{content:'';position:absolute;inset:3px;border-radius:50%;background:rgba(255,255,255,.5);}
+    /* Stamp */
+    @keyframes stampIn{0%{transform:scale(2.2) rotate(-15deg);opacity:0}60%{transform:scale(.92) rotate(3deg);opacity:1}80%{transform:scale(1.04)}100%{transform:scale(1) rotate(0deg);opacity:1}}
+    .stamp-badge{
+      position:absolute;bottom:38px;right:-8px;z-index:5;
+      border:2px solid var(--gold);border-radius:3px;padding:4px 6px;
+      font-family:'Caveat',cursive;font-size:10px;color:var(--gold);
+      background:rgba(250,248,245,.95);text-align:center;line-height:1.2;
+      opacity:0;transform:scale(2.2) rotate(-15deg);
+    }
+    .stamp-badge.stamped{animation:stampIn .5s cubic-bezier(.175,.885,.32,1.275) forwards;}
+    /* Flight path SVG */
+    .flight-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+    .fp{fill:none;stroke:var(--gold);stroke-width:1;stroke-dasharray:6 5;opacity:.5;
+      stroke-dashoffset:800;transition:stroke-dashoffset 2s ease;}
+    .fp.draw{stroke-dashoffset:0;}
+    /* Sunrise counter */
+    .sunrise-sec{
+      position:relative;overflow:hidden;
+      background:linear-gradient(135deg,#070300,#160800 30%,#4A1200 60%,#8B3500 80%,#C85A00);
+    }
+    .sunrise-sec::after{
+      content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+      background:linear-gradient(90deg,transparent,#F5C842,transparent);
+    }
+    @keyframes riseSun{0%{transform:translateY(120%) scale(.7);opacity:0}100%{transform:translateY(0) scale(1);opacity:.25}}
+    .sun-orb{
+      position:absolute;bottom:-80px;left:50%;transform:translateX(-50%);
+      width:320px;height:320px;border-radius:50%;
+      background:radial-gradient(circle,#FFF176,#FFAB40 40%,#E65100);
+      animation:riseSun 2s ease-out forwards;
+      filter:blur(20px);
+    }
+    @keyframes countUp{from{opacity:.3}to{opacity:1}}
+    .count-num{font-size:clamp(72px,12vw,140px);font-family:'Playfair Display',serif;font-weight:700;line-height:1;animation:countUp .3s ease;}
+    /* Memory Book */
+    .stamp-widget{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid currentColor;border-radius:4px;padding:8px 14px;font-family:'Caveat',cursive;line-height:1.2;position:relative;}
+    .stamp-widget::after{content:'';position:absolute;inset:3px;border:1px solid currentColor;border-radius:2px;opacity:.4;}
+    .story-card{transition:transform .3s,box-shadow .3s;}.story-card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(0,0,0,.1);}
+    #book-spread{perspective:1500px;}
+    #book-pages{position:relative;transform-style:preserve-3d;transform-origin:center;transition:box-shadow .35s ease;}
+    #book-pages::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:26px;transform:translateX(-50%);z-index:5;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(255,255,255,.08),rgba(0,0,0,.1));opacity:.55;}
+    #book-pages.turn-next{animation:bookTurnNext .56s cubic-bezier(.22,.61,.36,1);}
+    #book-pages.turn-prev{animation:bookTurnPrev .56s cubic-bezier(.22,.61,.36,1);}
+    #book-pages.turn-next::after,#book-pages.turn-prev::after{content:'';position:absolute;inset:0;z-index:6;pointer-events:none;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.72) 47%,rgba(0,0,0,.16) 50%,transparent 75%);animation:pageShine .56s ease;}
+    @keyframes bookTurnNext{0%{transform:rotateY(0) translateX(0)}45%{transform:rotateY(-9deg) translateX(8px) scale(.992)}100%{transform:rotateY(0) translateX(0)}}
+    @keyframes bookTurnPrev{0%{transform:rotateY(0) translateX(0)}45%{transform:rotateY(9deg) translateX(-8px) scale(.992)}100%{transform:rotateY(0) translateX(0)}}
+    @keyframes pageShine{0%{opacity:0;transform:translateX(-18%)}42%{opacity:.95}100%{opacity:0;transform:translateX(18%)}}
+    .hcm-card{background:#FFFEF9;border:1px solid rgba(200,164,105,.22);box-shadow:0 18px 48px rgba(26,26,26,.08);}
+    .hcm-flip-photo{position:relative;overflow:hidden;border-radius:18px;min-height:340px;background:#111;}
+    .hcm-flip-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .24s ease,transform .7s ease;}
+    .hcm-flip-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.64),transparent 55%);}
+    .hcm-postcard{transform-style:preserve-3d;transform-origin:left center;}
+    .hcm-postcard.turning{animation:hcmPostcardTurn .5s cubic-bezier(.22,.61,.36,1);}
+    @keyframes hcmPostcardTurn{0%{transform:rotateY(0)}48%{transform:rotateY(-16deg) translateX(8px)}100%{transform:rotateY(0)}}
+    .hcm-chip.active{background:var(--ink);color:white;border-color:var(--ink);}
+    /* Letter modal */
+    #letter-modal{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px;}
+    #letter-modal.show{display:flex;}
+    .letter-paper{background:#FFFEF9;border-radius:4px;box-shadow:0 4px 6px rgba(0,0,0,.05),0 20px 60px rgba(0,0,0,.2);max-width:480px;width:100%;padding:40px 44px;position:relative;background-image:repeating-linear-gradient(transparent,transparent 27px,#E8E4DC 28px);background-size:100% 28px;max-height:90vh;overflow-y:auto;}
+    .letter-paper::before{content:'';position:absolute;top:0;bottom:0;left:56px;width:1px;background:rgba(200,164,105,.35);}
+    ::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--ivory)}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+    /* ── FILM STRIP ─────────────────────────────── */
+    .film-strip-wrap{overflow:hidden;background:#0A0A0A;padding:56px 0;}
+    .film-track{display:flex;gap:10px;width:max-content;animation:filmScroll 40s linear infinite;}
+    .film-track:hover{animation-play-state:paused;}
+    @keyframes filmScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    .film-item{flex:none;width:200px;height:280px;border-radius:14px;overflow:hidden;position:relative;cursor:pointer;}
+    .film-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+    .film-item:hover img{transform:scale(1.08);}
+    .film-item .fl{position:absolute;bottom:0;left:0;right:0;padding:10px 12px 12px;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 100%);color:white;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:0;transform:translateY(4px);transition:all .3s;}
+    .film-item:hover .fl{opacity:1;transform:none;}
+    .film-item::before{content:'';position:absolute;inset:0;border:1px solid rgba(255,255,255,.06);border-radius:14px;z-index:2;pointer-events:none;transition:border-color .3s;}
+    .film-item:hover::before{border-color:rgba(200,164,105,.4);}
+
+    /* ── MASONRY PHOTO JOURNAL ──────────────────── */
+    .masonry-wrap{columns:2;column-gap:10px;}
+    @media(min-width:768px){.masonry-wrap{columns:4;column-gap:12px;}}
+    .mi{break-inside:avoid;margin-bottom:10px;border-radius:14px;overflow:hidden;position:relative;display:block;}
+    @media(min-width:768px){.mi{margin-bottom:12px;}}
+    .mi img{width:100%;display:block;transition:transform .5s ease;}
+    .mi:hover img{transform:scale(1.05);}
+    .mi .mo{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,rgba(0,0,0,.0) 45%);opacity:0;transition:opacity .35s;}
+    .mi:hover .mo{opacity:1;}
+    .mi .ml{position:absolute;bottom:12px;left:14px;right:10px;color:#fff;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.4;opacity:0;transform:translateY(5px);transition:all .3s .05s;}
+    .mi .ml span{color:var(--gold);display:block;font-size:9px;font-weight:600;margin-top:2px;}
+    .mi:hover .ml{opacity:1;transform:none;}
+
+    /* ── EDITORIAL SPLIT ────────────────────────── */
+    .editorial-grid{display:grid;grid-template-columns:1fr;}
+    @media(min-width:768px){.editorial-grid{grid-template-columns:55% 45%;min-height:600px;}}
+    .editorial-photo{position:relative;overflow:hidden;min-height:360px;}
+    .editorial-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenBurns 12s ease-in-out infinite alternate;}
+    @keyframes kenBurns{0%{transform:scale(1)}100%{transform:scale(1.07) translate(-1%,-1%)}}
+    .editorial-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 50%,#0A0A0A);}
+    @media(min-width:768px){.editorial-photo::after{background:linear-gradient(to right,transparent 50%,#0A0A0A);}}
+    .editorial-text{background:#0A0A0A;display:flex;flex-direction:column;justify-content:center;padding:48px 40px;}
+    @media(min-width:768px){.editorial-text{padding:64px 56px;}}
+    .editorial-num{font-size:clamp(80px,14vw,160px);font-family:'Playfair Display',serif;font-weight:700;line-height:.85;color:transparent;-webkit-text-stroke:1px rgba(200,164,105,.15);display:block;margin-bottom:8px;user-select:none;}
+
+    /* ── PARALLAX HERO ───────────────────────────── */
+    @keyframes heroEntry{from{transform:scale(1.12)}to{transform:scale(1.07)}}
+    #hero-bg{animation:heroEntry 1.4s ease-out forwards;}
+
+    /* ── GLASS STATS BAR ────────────────────────── */
+    .glass-bar{background:rgba(255,255,255,.06);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.08);}
+
+    /* ── HOVER ZOOM for story cards ─────────────── */
+    .story-card .gc img{transition:transform .6s cubic-bezier(.25,.46,.45,.94);}
+    .story-card:hover .gc img{transform:scale(1.08);}
+
+    /* ── SCROLL SNAP HINT ────────────────────────── */
+    @keyframes bounceFade{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(5px);opacity:.8}}
+    #scroll-cue{animation:bounceFade 2s ease-in-out infinite;}
+  </style>
+</head>
+<body>
+
+<div id="cursor">&#x1F43E;</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+    <button onclick="showPage('home')" class="flex items-center gap-2.5 group">
+      <span class="text-xl group-hover:scale-110 transition-transform inline-block">&#x1F43E;</span>
+      <span id="logo-txt" class="font-bold text-xl" style="font-family:'Playfair Display',serif;color:white">WanderPaws</span>
+    </button>
+    <div class="hidden md:flex items-center gap-7">
+      <button onclick="showPage('create')"     id="nav-create"     class="nav-btn text-sm font-medium" style="color:rgba(255,255,255,.8)">Create</button>
+      <button onclick="showPage('memorybook')" id="nav-memorybook" class="nav-btn text-sm font-medium" style="color:rgba(255,255,255,.8)">Memory Book</button>
+      <button onclick="showPage('footprint')"  id="nav-footprint"  class="nav-btn text-sm font-medium" style="color:rgba(255,255,255,.8)">足迹地图</button>
+      <button onclick="showPage('community')"  id="nav-community"  class="nav-btn text-sm font-medium" style="color:rgba(255,255,255,.8)">Community</button>
+      <button onclick="showPage('shop')"       id="nav-shop"       class="nav-btn text-sm font-medium" style="color:rgba(255,255,255,.8)">Shop</button>
+      <button onclick="showPage('create')" id="nav-cta" class="text-sm font-semibold px-5 py-2.5 rounded-full border border-white/30 hover:bg-white/15 transition" style="color:white">Try Free &rarr;</button>
+    </div>
+    <button class="md:hidden p-2" onclick="toggleMenu()"><i class="fa fa-bars" id="ham-icon" style="color:white"></i></button>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden px-5 py-3 space-y-2 border-t border-white/10 bg-white/95">
+    <button onclick="showPage('create');toggleMenu()"     class="block w-full text-left py-2 text-sm text-gray-700">Create</button>
+    <button onclick="showPage('memorybook');toggleMenu()" class="block w-full text-left py-2 text-sm text-gray-700">Memory Book</button>
+    <button onclick="showPage('footprint');toggleMenu()"  class="block w-full text-left py-2 text-sm text-gray-700">足迹地图</button>
+    <button onclick="showPage('community');toggleMenu()"  class="block w-full text-left py-2 text-sm text-gray-700">Community</button>
+    <button onclick="showPage('shop');toggleMenu()"       class="block w-full text-left py-2 text-sm text-gray-700">Shop</button>
+  </div>
+</nav>
+
+<!-- ═══ HOME ═══════════════════════════════════════ -->
+<section id="page-home" class="page-section">
+
+<!-- HERO -->
+<div id="hero">
+  <div id="hero-bg"></div>
+  <div id="hero-mask"></div>
+  <span class="fpaw" style="bottom:28%;left:7%;font-size:22px;--r:-15deg;animation-delay:0s">&#x1F43E;</span>
+  <span class="fpaw" style="bottom:42%;right:9%;font-size:17px;--r:20deg;animation-delay:1.8s">&#x1F43E;</span>
+  <span class="fpaw" style="top:35%;left:14%;font-size:15px;--r:-5deg;animation-delay:3.3s">&#x1F43E;</span>
+  <div class="relative h-full flex flex-col items-center justify-center text-center text-white px-5 z-10">
+    <div class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm mb-7 border border-white/25 bg-white/10 backdrop-blur-sm">
+      &#x2728; AI Travel Memory Maker
+    </div>
+    <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-5" style="text-shadow:0 2px 24px rgba(0,0,0,.4)">
+      Every sunrise<br>you watched<br><em style="color:#F5D090;font-style:italic">alone.</em>
+    </h1>
+    <p class="text-lg md:text-xl max-w-xl leading-relaxed mb-10" style="color:rgba(255,255,255,.7)">
+      The last light over Dongshan Island.<br>The frozen river at dusk in Shenyang.<br>
+      <span style="color:#F5D090">They should have been there.</span>
+    </p>
+    <div class="flex gap-4 flex-col sm:flex-row">
+      <button onclick="showPage('create')" class="px-9 py-3.5 rounded-full font-semibold text-sm hover:opacity-90 transition shadow-xl" style="background:white;color:var(--ink)">Bring Them Back &rarr;</button>
+      <button onclick="showPage('memorybook')" class="px-9 py-3.5 rounded-full font-semibold text-sm border border-white/35 text-white hover:bg-white/12 transition backdrop-blur-sm">Open Memory Book</button>
+    </div>
+  </div>
+  <div id="thought-wrap" class="hidden absolute bottom-28 right-10 z-20 pointer-events-none">
+    <div class="thought-anim flex items-center gap-2.5 bg-white/90 backdrop-blur rounded-2xl rounded-br-none px-4 py-2.5 shadow-2xl text-gray-800 text-sm font-medium">
+      <img src="pawsport-assets/cat-2.jpg" class="w-8 h-8 rounded-full object-cover"/>
+      I would have loved that sunrise &#x1F43E;
+    </div>
+  </div>
+  <!-- Destination chips -->
+  <div class="absolute bottom-20 left-1/2 -translate-x-1/2 z-10 hidden md:flex gap-2 flex-wrap justify-center pointer-events-none" style="max-width:680px">
+    <span class="px-3 py-1.5 text-xs font-medium rounded-full text-white/60 border border-white/15 backdrop-blur-sm" style="background:rgba(0,0,0,.2)">东山岛 日落</span>
+    <span class="px-3 py-1.5 text-xs font-medium rounded-full text-white/60 border border-white/15 backdrop-blur-sm" style="background:rgba(0,0,0,.2)">桂山岛 海港</span>
+    <span class="px-3 py-1.5 text-xs font-medium rounded-full text-white/60 border border-white/15 backdrop-blur-sm" style="background:rgba(0,0,0,.2)">香港 云端泳池</span>
+    <span class="px-3 py-1.5 text-xs font-medium rounded-full text-white/60 border border-white/15 backdrop-blur-sm" style="background:rgba(0,0,0,.2)">沈阳 冰封浑河</span>
+    <span class="px-3 py-1.5 text-xs font-medium rounded-full text-white/60 border border-white/15 backdrop-blur-sm" style="background:rgba(0,0,0,.2)">广州 圣心大教堂</span>
+  </div>
+  <div id="scroll-cue" class="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/35 text-xs z-10 pointer-events-none">
+    <span style="letter-spacing:.18em;font-size:9px">SCROLL TO EXPLORE</span>
+    <div style="width:1px;height:40px;background:linear-gradient(to bottom,rgba(255,255,255,.6),transparent)"></div>
+  </div>
+</div>
+
+<!-- SUNRISE COUNTER -->
+<div class="sunrise-sec py-20 px-5 text-center relative" id="sunrise-section">
+  <div class="sun-orb" id="sun-orb" style="animation-play-state:paused"></div>
+  <div class="relative z-10 max-w-3xl mx-auto">
+    <p class="text-white/40 text-sm font-medium uppercase tracking-widest mb-4">Your journey so far</p>
+    <div class="count-num text-white" id="count-num">0</div>
+    <p class="text-3xl md:text-4xl font-bold text-white mt-2 mb-5" style="font-family:'Playfair Display',serif">
+      sunrises you watched alone.
+    </p>
+    <p class="text-white/55 text-lg leading-relaxed max-w-lg mx-auto">
+      Each one perfect. Each one missing something.<br>
+      The best views in the world mean nothing<br>
+      <em style="color:#F5D090">if no one's there to share them.</em>
+    </p>
+  </div>
+</div>
+
+<!-- DESTINATIONS MAP -->
+<div class="dest-map" id="dest-map-section">
+  <!-- SVG flight paths -->
+  <svg class="flight-svg" id="flight-svg" viewBox="0 0 1200 580" preserveAspectRatio="none">
+    <!-- Dali (18%,58%) -> Harbin (72%,18%) -->
+    <path class="fp" id="fp1" d="M 216 336 Q 480 80 864 104"/>
+    <!-- Chongqing (55%,52%) -> Dali -->
+    <path class="fp" id="fp2" d="M 660 302 Q 480 200 216 336"/>
+    <!-- Yulong (22%,52%) -> Chongqing -->
+    <path class="fp" id="fp3" d="M 264 302 Q 440 260 660 302"/>
+    <!-- Macau (55%,72%) -> Chongqing (65%,48%) -->
+    <path class="fp" id="fp4" d="M 660 418 Q 680 350 660 302"/>
+    <!-- Chongqing -> Harbin -->
+    <path class="fp" id="fp5" d="M 660 302 Q 760 160 864 104"/>
+    <!-- Dali2 (32%,43%) -> Macau -->
+    <path class="fp" id="fp6" d="M 384 249 Q 500 380 660 418"/>
+  </svg>
+
+  <!-- Polaroid cards -->
+  <div class="polaroid" id="pc1" style="--rot:-4deg;left:14%;top:48%" onclick="stampCard(this)">
+    <div class="pin"></div>
+    <img src="pawsport-assets/travel-tibet-costume.jpg" alt="Tibet"/>
+    <div class="p-label">Tibet Grassland</div>
+    <div class="p-coord">32.0N / 101.0E</div>
+    <div class="stamp-badge">VISITED<br>2024</div>
+  </div>
+  <div class="polaroid" id="pc2" style="--rot:3deg;left:68%;top:10%" onclick="stampCard(this)">
+    <div class="pin"></div>
+    <img src="pawsport-assets/travel-shenyang-ice.jpg" alt="Shenyang"/>
+    <div class="p-label">Frozen River</div>
+    <div class="p-coord">41.8N / 123.4E</div>
+    <div class="stamp-badge">VISITED<br>DEC 2024</div>
+  </div>
+  <div class="polaroid" id="pc3" style="--rot:-6deg;left:63%;top:55%" onclick="stampCard(this)">
+    <div class="pin"></div>
+    <img src="pawsport-assets/travel-guangzhou-cathedral.jpg" alt="Guangzhou"/>
+    <div class="p-label">Guangzhou</div>
+    <div class="p-coord">23.1N / 113.3E</div>
+    <div class="stamp-badge">VISITED<br>2024</div>
+  </div>
+  <div class="polaroid" id="pc4" style="--rot:5deg;left:19%;top:36%" onclick="stampCard(this)">
+    <div class="pin"></div>
+    <img src="pawsport-assets/travel-dongshan-sunset.jpg" alt="Dongshan"/>
+    <div class="p-label">Dongshan Island</div>
+    <div class="p-coord">23.7N / 117.5E</div>
+    <div class="stamp-badge">VISITED<br>2024</div>
+  </div>
+  <div class="polaroid" id="pc5" style="--rot:-3deg;left:51%;top:62%" onclick="stampCard(this)">
+    <div class="pin"></div>
+    <img src="pawsport-assets/travel-guishan-lighthouse.jpg" alt="Zhuhai"/>
+    <div class="p-label">Zhuhai · 桂山岛</div>
+    <div class="p-coord">22.1N / 113.7E</div>
+    <div class="stamp-badge">VISITED<br>APR 2026</div>
+  </div>
+  <div class="polaroid" id="pc6" style="--rot:7deg;left:60%;top:34%" onclick="stampCard(this)">
+    <div class="pin"></div>
+    <img src="pawsport-assets/travel-hongkong-pool.jpg" alt="Hong Kong"/>
+    <div class="p-label">Hong Kong</div>
+    <div class="p-coord">22.3N / 114.2E</div>
+    <div class="stamp-badge">VISITED<br>2024</div>
+  </div>
+  <div class="polaroid" id="pc7" style="--rot:-5deg;left:29%;top:28%" onclick="stampCard(this)">
+    <div class="pin"></div>
+    <img src="pawsport-assets/travel-lake-cypress.jpg" alt="Lake"/>
+    <div class="p-label">Cypress Lake</div>
+    <div class="p-coord">24.5N / 112.0E</div>
+    <div class="stamp-badge">VISITED<br>2024</div>
+  </div>
+
+  <!-- Section text overlay -->
+  <div class="absolute bottom-0 left-0 right-0 p-6 md:p-10 z-10" style="background:linear-gradient(to top,rgba(8,14,24,.96) 0%,rgba(8,14,24,.3) 60%,transparent 100%)">
+    <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:var(--gold)">Your Journey · 你的旅行足迹</p>
+        <h2 class="text-2xl md:text-4xl font-bold text-white mb-2" style="font-family:'Playfair Display',serif">8 cities. 197 photos. 0 with your pet.</h2>
+    <p class="text-white/40 text-sm mb-4">Click a card to stamp your visit. <span style="color:var(--gold)">Time to change that.</span></p>
+    <!-- Compact city chips -->
+    <div class="flex flex-wrap gap-2">
+      <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background:rgba(200,164,105,.18);color:var(--gold);border:1px solid rgba(200,164,105,.25)">东山岛</span>
+      <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background:rgba(200,164,105,.18);color:var(--gold);border:1px solid rgba(200,164,105,.25)">沈阳</span>
+      <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background:rgba(200,164,105,.18);color:var(--gold);border:1px solid rgba(200,164,105,.25)">香港</span>
+      <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background:rgba(200,164,105,.18);color:var(--gold);border:1px solid rgba(200,164,105,.25)">广州</span>
+      <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background:rgba(200,164,105,.18);color:var(--gold);border:1px solid rgba(200,164,105,.25)">珠海·桂山岛</span>
+      <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background:rgba(200,164,105,.18);color:var(--gold);border:1px solid rgba(200,164,105,.25)">藏区</span>
+      <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background:rgba(200,164,105,.18);color:var(--gold);border:1px solid rgba(200,164,105,.25)">落羽松湖</span>
+      <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background:rgba(200,164,105,.15);color:rgba(200,164,105,.5);border:1px solid rgba(200,164,105,.15)">+ more</span>
+    </div>
+  </div>
+</div>
+
+<!-- SUNRISE VIGNETTE -->
+<div style="background:#FAF5ED" class="py-20 md:py-28 px-5">
+  <div class="max-w-4xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <div class="sr">
+        <p class="text-xs font-bold uppercase tracking-widest mb-5" style="color:var(--gold)">A Sunset at Dongshan Island · 东山岛</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 leading-snug mb-6" style="font-family:'Playfair Display',serif">
+          "I stood on the shore<br>and watched the sun<br><em>disappear into the sea."</em>
+        </h2>
+        <p class="text-gray-600 leading-relaxed mb-5">
+          The silhouette of the island cut against a burning orange sky. Fishing boats drifted on water that looked like molten copper. The whole world turned still, then red, then gone.
+        </p>
+        <p class="text-gray-600 leading-relaxed mb-5">
+          Standing there, watching the last light fade, I felt that specific ache of a beautiful moment witnessed alone. Too full to keep, too big to hold by yourself.
+        </p>
+        <p class="text-lg font-medium italic" style="color:var(--gold);font-family:'Playfair Display',serif">
+          "She would have chased the light across the sand like it owed her something."
+        </p>
+      </div>
+      <div class="relative sr d2">
+        <div class="gc rounded-3xl overflow-hidden shadow-2xl" style="height:420px">
+          <img src="pawsport-assets/travel-dongshan-sunset.jpg" alt="Dongshan sunset" class="rounded-none"/>
+          <div class="loc-tag">东山岛, 18:34</div>
+          <div class="pet-pop">&#x1F431;</div>
+        </div>
+        <!-- Time badge -->
+        <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-xl px-5 py-4 border border-gray-100">
+          <p class="text-xs text-gray-400 font-medium uppercase tracking-wide">Golden Hour</p>
+          <p class="text-lg font-bold text-gray-900 mt-0.5" style="font-family:'Playfair Display',serif">18:34 PM</p>
+          <p class="text-xs text-gray-400">东山岛, Fujian</p>
+        </div>
+        <!-- Pet thought -->
+        <div class="absolute -top-4 -right-4 bg-white rounded-2xl rounded-tr-none shadow-xl px-4 py-3 max-w-40 border border-amber-100">
+          <p class="text-xs font-bold mb-1" style="color:var(--gold)">Mochi's reaction:</p>
+          <p class="text-xs text-gray-600 italic" style="font-family:'Caveat',cursive;font-size:13px">"THAT'S where you've been?!"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STORIES -->
+<div class="max-w-6xl mx-auto px-5 py-20">
+  <div class="text-center mb-14 sr">
+    <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:var(--gold)">Real Stories</p>
+    <h2 class="text-4xl font-bold text-gray-900">The moment you realized they were missing</h2>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="story-card bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 sr">
+      <div class="gc" style="height:220px">
+        <img src="pawsport-assets/travel-dongshan-sunset.jpg" alt="Dongshan" class="rounded-none"/>
+        <div class="loc-tag">东山岛, Fujian &mdash; sunset</div>
+        <div class="pet-pop">&#x1F431;</div>
+      </div>
+      <div class="p-6">
+        <div class="flex items-center gap-2 mb-4">
+          <img src="pawsport-assets/cat-1.jpg" class="w-9 h-9 rounded-full object-cover border-2 border-white shadow"/>
+          <div><p class="text-sm font-semibold text-gray-800">May</p><p class="text-xs text-gray-400">Owner of Mochi, 3 yrs</p></div>
+        </div>
+        <p class="text-gray-600 text-sm leading-relaxed italic" style="font-family:'Playfair Display',serif">
+          "The sun dropped below the island and the whole sea turned orange. I stood there completely alone and thought — she would have walked right into that light without hesitation. She always knows exactly where to stand."
+        </p>
+        <div class="mt-5 pt-4 border-t border-gray-100">
+          <p class="text-xs" style="color:var(--gold)">Now Mochi is in every sunset shot &#x1F43E;</p>
+        </div>
+      </div>
+    </div>
+    <div class="story-card bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 sr d2">
+      <div class="gc" style="height:220px">
+        <img src="pawsport-assets/travel-shenyang-ice.jpg" alt="Shenyang" class="rounded-none"/>
+        <div class="loc-tag">沈阳浑河公园 &mdash; winter</div>
+        <div class="pet-pop">&#x1F436;</div>
+      </div>
+      <div class="p-6">
+        <div class="flex items-center gap-2 mb-4">
+          <img src="pawsport-assets/dog-1.jpg" class="w-9 h-9 rounded-full object-cover border-2 border-white shadow"/>
+          <div><p class="text-sm font-semibold text-gray-800">Tom</p><p class="text-xs text-gray-400">Owner of Biscuit, 2 yrs</p></div>
+        </div>
+        <p class="text-gray-600 text-sm leading-relaxed italic" style="font-family:'Playfair Display',serif">
+          "The river had frozen solid. I stood on the ice and the city glowed gold behind me in the dusk. It was so quiet. All I could think was — he'd have slid across this ice like an idiot and I would have loved every second of it."
+        </p>
+        <div class="mt-5 pt-4 border-t border-gray-100">
+          <p class="text-xs" style="color:var(--gold)">Now Biscuit has his ice river photo &#x2744;&#xFE0F;</p>
+        </div>
+      </div>
+    </div>
+    <div class="story-card bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 sr d4">
+      <div class="gc" style="height:220px">
+        <img src="pawsport-assets/travel-guishan-lighthouse.jpg" alt="Zhuhai" class="rounded-none"/>
+        <div class="loc-tag">桂山岛, Zhuhai</div>
+        <div class="pet-pop">&#x1F431;</div>
+      </div>
+      <div class="p-6">
+        <div class="flex items-center gap-2 mb-4">
+          <img src="pawsport-assets/cat-2.jpg" class="w-9 h-9 rounded-full object-cover border-2 border-white shadow"/>
+          <div><p class="text-sm font-semibold text-gray-800">Sarah</p><p class="text-xs text-gray-400">Owner of Luna, 5 yrs</p></div>
+        </div>
+        <p class="text-gray-600 text-sm leading-relaxed italic" style="font-family:'Playfair Display',serif">
+          "Standing between the two lighthouses, watching the cargo ships pass, I kept thinking — Luna would have stared at the horizon for exactly three minutes, then demanded food. Priorities."
+        </p>
+        <div class="mt-5 pt-4 border-t border-gray-100">
+          <p class="text-xs" style="color:var(--gold)">Now Luna has her lighthouse photo &#x1F30A;</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BA SLIDER -->
+<div style="background:#F0EDE6" class="py-16 md:py-20">
+  <div class="max-w-5xl mx-auto px-5">
+    <div class="text-center mb-12 sr">
+      <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:var(--gold)">See the Difference</p>
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-3">Before the magic. After.</h2>
+      <p class="text-gray-500 text-lg">Drag the divider and watch the photo become whole.</p>
+    </div>
+    <div class="ba-wrap sr" id="ba" style="height:400px">
+      <div class="ba-before">
+        <img src="pawsport-assets/travel-guishan-lighthouse.jpg" alt="Before"/>
+        <div class="ba-tag" style="left:14px">Alone</div>
+      </div>
+      <div class="ba-after" id="ba-after">
+        <img src="pawsport-assets/travel-guishan-lighthouse.jpg" alt="After"/>
+        <div style="position:absolute;bottom:32px;right:52px;font-size:72px;filter:drop-shadow(2px 4px 18px rgba(0,0,0,.55));transform:rotate(-6deg)">&#x1F431;</div>
+        <div class="ba-tag" style="right:14px;color:white">Together &#x1F43E;</div>
+      </div>
+      <div class="ba-line" id="ba-line"></div>
+      <div class="ba-knob" id="ba-knob">&#9668; drag &#9658;</div>
+    </div>
+    <p class="text-center text-gray-400 text-xs mt-3">Drag the line left or right</p>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="max-w-6xl mx-auto px-5 py-16 md:py-24">
+  <div class="text-center mb-14 sr">
+    <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:var(--gold)">How It Works</p>
+    <h2 class="text-4xl font-bold text-gray-900">Three steps to a complete memory</h2>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+    <div class="text-center sr">
+      <div class="relative inline-block mb-6">
+        <div class="w-20 h-20 rounded-2xl flex items-center justify-center text-4xl" style="background:#F0EDE6">&#x1F4F8;</div>
+        <div class="absolute -top-1.5 -right-1.5 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white" style="background:var(--gold)">1</div>
+      </div>
+      <h3 class="text-xl font-bold text-gray-900 mb-3">Upload Two Photos</h3>
+      <p class="text-gray-500 text-sm leading-relaxed max-w-xs mx-auto">A travel photo + a clear photo of your pet. That's all you need.</p>
+    </div>
+    <div class="text-center sr d2">
+      <div class="relative inline-block mb-6">
+        <div class="w-20 h-20 rounded-2xl flex items-center justify-center text-4xl" style="background:#F0EDE6">&#x1F5FA;&#xFE0F;</div>
+        <div class="absolute -top-1.5 -right-1.5 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white" style="background:var(--gold)">2</div>
+      </div>
+      <h3 class="text-xl font-bold text-gray-900 mb-3">Choose the Scene</h3>
+      <p class="text-gray-500 text-sm leading-relaxed max-w-xs mx-auto">Beach, Mountain, City, Road Trip &mdash; AI matches the light and shadows perfectly.</p>
+    </div>
+    <div class="text-center sr d4">
+      <div class="relative inline-block mb-6">
+        <div class="w-20 h-20 rounded-2xl flex items-center justify-center text-4xl" style="background:#F0EDE6">&#x1F4D6;</div>
+        <div class="absolute -top-1.5 -right-1.5 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white" style="background:var(--gold)">3</div>
+      </div>
+      <h3 class="text-xl font-bold text-gray-900 mb-3">Keep It Forever</h3>
+      <p class="text-gray-500 text-sm leading-relaxed max-w-xs mx-auto">Download, share, or add it to your Memory Book. Every trip, rewritten.</p>
+    </div>
+  </div>
+  <div class="text-center mt-12 sr">
+    <button onclick="showPage('create')" class="px-10 py-4 rounded-full font-semibold text-sm text-white hover:opacity-90 transition shadow-lg" style="background:var(--ink)">Start My Story &rarr;</button>
+  </div>
+</div>
+
+<!-- FILM STRIP ─────────────────────────────────── -->
+<div class="film-strip-wrap">
+  <div class="max-w-6xl mx-auto px-5 mb-8">
+    <div class="flex items-end justify-between sr">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:var(--gold)">Every Frame</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-white" style="font-family:'Playfair Display',serif">Places that stayed with me</h2>
+      </div>
+      <span class="text-white/25 text-xs hidden md:block tracking-wider uppercase">Hover to pause</span>
+    </div>
+  </div>
+  <div style="overflow:hidden;mask-image:linear-gradient(to right,transparent 0%,black 5%,black 95%,transparent 100%);-webkit-mask-image:linear-gradient(to right,transparent 0%,black 5%,black 95%,transparent 100%);">
+    <div class="film-track">
+      <div class="film-item"><img src="pawsport-assets/travel-dongshan-sunset.jpg" loading="lazy"/><div class="fl">东山岛 · Fujian</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-guishan-lighthouse.jpg" loading="lazy"/><div class="fl">桂山岛 · Zhuhai</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-guangzhou-cathedral.jpg" loading="lazy"/><div class="fl">广州 · Guangdong</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-hongkong-pool.jpg" loading="lazy"/><div class="fl">香港 · Hong Kong</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-shenyang-ice.jpg" loading="lazy"/><div class="fl">沈阳 · Liaoning</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-lake-cypress.jpg" loading="lazy"/><div class="fl">落羽松湖 · Lake</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-guishan-piano.jpg" loading="lazy"/><div class="fl">游艇钢琴 · Piano</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-tibet-costume.jpg" loading="lazy"/><div class="fl">藏区 · Tibet</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-guishan-rocks.jpg" loading="lazy"/><div class="fl">桂山岛 · Sea Rocks</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-guishan-stairs.jpg" loading="lazy"/><div class="fl">地中海梯 · Stairs</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-guishan-platform.jpg" loading="lazy"/><div class="fl">观海台 · Viewpoint</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-guishan-mascot.jpg" loading="lazy"/><div class="fl">桂山岛 · Seafront</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-guishan-hello.jpg" loading="lazy"/><div class="fl">桂山岛 · Hello</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-portrait-red.jpg" loading="lazy"/><div class="fl">红裙 · Portrait</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-beach-dance.jpg" loading="lazy"/><div class="fl">海滩 · Beach</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-hongkong-pool2.jpg" loading="lazy"/><div class="fl">香港 · Infinity Pool</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-guangzhou-cathedral2.jpg" loading="lazy"/><div class="fl">圣心大教堂 · GZ</div></div>
+      <!-- duplicate for seamless loop -->
+      <div class="film-item"><img src="pawsport-assets/travel-dongshan-sunset.jpg" loading="lazy"/><div class="fl">东山岛 · Fujian</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-guishan-lighthouse.jpg" loading="lazy"/><div class="fl">桂山岛 · Zhuhai</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-guangzhou-cathedral.jpg" loading="lazy"/><div class="fl">广州 · Guangdong</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-hongkong-pool.jpg" loading="lazy"/><div class="fl">香港 · Hong Kong</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-shenyang-ice.jpg" loading="lazy"/><div class="fl">沈阳 · Liaoning</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-lake-cypress.jpg" loading="lazy"/><div class="fl">落羽松湖 · Lake</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-guishan-piano.jpg" loading="lazy"/><div class="fl">游艇钢琴 · Piano</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-tibet-costume.jpg" loading="lazy"/><div class="fl">藏区 · Tibet</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-guishan-rocks.jpg" loading="lazy"/><div class="fl">桂山岛 · Sea Rocks</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-guishan-stairs.jpg" loading="lazy"/><div class="fl">地中海梯 · Stairs</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-guishan-platform.jpg" loading="lazy"/><div class="fl">观海台 · Viewpoint</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-guishan-mascot.jpg" loading="lazy"/><div class="fl">桂山岛 · Seafront</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-guishan-hello.jpg" loading="lazy"/><div class="fl">桂山岛 · Hello</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-portrait-red.jpg" loading="lazy"/><div class="fl">红裙 · Portrait</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-beach-dance.jpg" loading="lazy"/><div class="fl">海滩 · Beach</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-hongkong-pool2.jpg" loading="lazy"/><div class="fl">香港 · Infinity Pool</div></div>
+      <div class="film-item"><img src="pawsport-assets/travel-guangzhou-cathedral2.jpg" loading="lazy"/><div class="fl">圣心大教堂 · GZ</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PHOTO JOURNAL ───────────────────────────────── -->
+<div style="background:var(--ink)" class="py-16 md:py-20">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="flex items-end justify-between mb-10 sr">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:var(--gold)">Photo Journal</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-white" style="font-family:'Playfair Display',serif">Moments that shouldn't be forgotten</h2>
+      </div>
+      <button onclick="showPage('footprint')" class="text-sm font-medium hover:opacity-70 transition hidden md:block" style="color:var(--gold)">View All &rarr;</button>
+    </div>
+    <!-- Masonry top row -->
+    <div class="masonry-wrap">
+      <div class="mi sr"><img src="pawsport-assets/travel-dongshan-sunset.jpg" alt="东山岛"/><div class="mo"></div><div class="ml">东山岛日落 · 福建<span>Dongshan Island Sunset</span></div></div>
+      <div class="mi sr d1"><img src="pawsport-assets/travel-guishan-lighthouse.jpg" alt="桂山岛"/><div class="mo"></div><div class="ml">双灯塔 · 桂山岛<span>Twin Lighthouses</span></div></div>
+      <div class="mi sr d2"><img src="pawsport-assets/travel-shenyang-ice.jpg" alt="沈阳"/><div class="mo"></div><div class="ml">冰封浑河 · 沈阳<span>Frozen Hunhe River</span></div></div>
+      <div class="mi sr d3"><img src="pawsport-assets/travel-hongkong-pool.jpg" alt="香港"/><div class="mo"></div><div class="ml">云端泳池 · 香港<span>Sky Infinity Pool · HK</span></div></div>
+      <div class="mi sr"><img src="pawsport-assets/travel-guangzhou-cathedral.jpg" alt="广州"/><div class="mo"></div><div class="ml">石室圣心 · 广州<span>Sacred Heart Cathedral</span></div></div>
+      <div class="mi sr d1"><img src="pawsport-assets/travel-guishan-piano.jpg" alt="钢琴"/><div class="mo"></div><div class="ml">游艇钢琴 · 珠海<span>Piano on the Yacht</span></div></div>
+      <div class="mi sr d2"><img src="pawsport-assets/travel-lake-cypress.jpg" alt="落羽松"/><div class="mo"></div><div class="ml">落羽松秘境<span>Cypress Lake at Sunset</span></div></div>
+      <div class="mi sr d3"><img src="pawsport-assets/travel-tibet-costume.jpg" alt="藏区"/><div class="mo"></div><div class="ml">藏区草原 · 高原<span>Tibet Plateau</span></div></div>
+    </div>
+    <!-- Fixed height second row -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+      <div class="mi sr" style="height:160px;overflow:hidden;"><img src="pawsport-assets/travel-guishan-stairs.jpg" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;" alt=""/><div class="mo"></div><div class="ml">地中海梯 · 桂山岛<span>Mediterranean Steps</span></div></div>
+      <div class="mi sr d1" style="height:160px;overflow:hidden;"><img src="pawsport-assets/travel-guishan-rocks.jpg" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;" alt=""/><div class="mo"></div><div class="ml">礁石之间 · 桂山岛<span>Between the Rocks</span></div></div>
+      <div class="mi sr d2" style="height:160px;overflow:hidden;"><img src="pawsport-assets/travel-beach-dance.jpg" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;" alt=""/><div class="mo"></div><div class="ml">海边 · 夏<span>Seaside Summer</span></div></div>
+      <div class="mi sr d3" style="height:160px;overflow:hidden;"><img src="pawsport-assets/travel-portrait-red.jpg" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;" alt=""/><div class="mo"></div><div class="ml">红裙窗前<span>Red Dress Portrait</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- EDITORIAL SPLIT ─────────────────────────────── -->
+<div style="background:var(--ink)" class="py-16 md:py-20">
+  <div class="max-w-6xl mx-auto px-5 sr">
+      <div class="flex items-end justify-between mb-6">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:var(--gold)">Latest Additions</p>
+          <h3 class="text-2xl md:text-3xl font-bold text-white" style="font-family:'Playfair Display',serif">New frames from the archive</h3>
+        </div>
+        <span class="hidden md:block text-xs uppercase tracking-wider text-white/25">172 travel photos collected</span>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
+        <div class="gc h-48 md:h-56"><img src="pawsport-assets/archive-macau-night.jpg" loading="lazy" alt="Macau night"/><div class="loc-tag">MACAU</div><div class="pet-pop">&#x2728;</div></div>
+        <div class="gc h-48 md:h-56"><img src="pawsport-assets/archive-cypress-gold.jpg" loading="lazy" alt="Cypress lake"/><div class="loc-tag">CYPRESS LAKE</div><div class="pet-pop">&#x1F305;</div></div>
+        <div class="gc h-48 md:h-56"><img src="pawsport-assets/archive-dongshan-sun.jpg" loading="lazy" alt="Dongshan sunset"/><div class="loc-tag">DONGSHAN</div><div class="pet-pop">&#x1F43E;</div></div>
+        <div class="gc h-48 md:h-56"><img src="pawsport-assets/archive-beijing-snow.jpg" loading="lazy" alt="Beijing snow"/><div class="loc-tag">BEIJING</div><div class="pet-pop">&#x2744;&#xFE0F;</div></div>
+        <div class="gc h-48 md:h-56"><img src="pawsport-assets/archive-ice-palace.jpg" loading="lazy" alt="Ice festival"/><div class="loc-tag">ICE CITY</div><div class="pet-pop">&#x26C4;</div></div>
+        <div class="gc h-48 md:h-56"><img src="pawsport-assets/archive-fireworks.jpg" loading="lazy" alt="Fireworks"/><div class="loc-tag">NIGHT SHOW</div><div class="pet-pop">&#x1F386;</div></div>
+        <div class="gc h-48 md:h-56"><img src="pawsport-assets/archive-winter-lake.jpg" loading="lazy" alt="Winter lake"/><div class="loc-tag">WINTER LAKE</div><div class="pet-pop">&#x1F9CA;</div></div>
+        <div class="gc h-48 md:h-56"><img src="pawsport-assets/archive-mochi.jpg" loading="lazy" alt="Mochi"/><div class="loc-tag">MOCHI</div><div class="pet-pop">&#x1F431;</div></div>
+        <div class="gc h-48 md:h-56"><img src="pawsport-assets/archive-guishan-frame.jpg" loading="lazy" alt="Guishan frame"/><div class="loc-tag">GUISHAN</div><div class="pet-pop">&#x26F5;</div></div>
+        <div class="gc h-48 md:h-56"><img src="pawsport-assets/archive-guishan-piano.jpg" loading="lazy" alt="Guishan piano"/><div class="loc-tag">SEASIDE PIANO</div><div class="pet-pop">&#x1F3B9;</div></div>
+        <div class="gc h-48 md:h-56"><img src="pawsport-assets/archive-guishan-sea.jpg" loading="lazy" alt="Guishan sea"/><div class="loc-tag">SEA WINDOW</div><div class="pet-pop">&#x1F30A;</div></div>
+        <div class="gc h-48 md:h-56"><img src="pawsport-assets/archive-guishan-lighthouse.jpg" loading="lazy" alt="Guishan lighthouse"/><div class="loc-tag">LIGHTHOUSE</div><div class="pet-pop">&#x1F4CD;</div></div>
+      </div>
+  </div>
+</div>
+
+<div class="editorial-grid">
+  <div class="editorial-photo">
+    <img src="pawsport-assets/travel-lake-cypress.jpg" alt="Cypress Lake at Sunset"/>
+  </div>
+  <div class="editorial-text">
+    <span class="editorial-num">01</span>
+    <p class="text-xs font-bold uppercase tracking-widest mb-5 sr" style="color:var(--gold)">Selected Frame</p>
+    <h2 class="text-3xl md:text-4xl font-bold leading-snug mb-6 sr d1 text-white" style="font-family:'Playfair Display',serif">
+      "I found a place<br>where trees grow<br><em style="color:var(--gold)">from the water."</em>
+    </h2>
+    <p class="leading-relaxed mb-6 sr d2" style="color:rgba(255,255,255,.55);">
+      At golden hour, submerged cypress trees rise from a still lake like sentinels from another world. The light catches the water between their roots. Everything turns amber and still.
+    </p>
+    <p class="text-sm italic sr d3" style="font-family:'Playfair Display',serif;color:var(--gold);">
+      "These are the places that change you quietly."
+    </p>
+  </div>
+</div>
+
+<div class="editorial-grid" style="direction:rtl">
+  <div class="editorial-photo" style="direction:ltr">
+    <img src="pawsport-assets/travel-guishan-lighthouse.jpg" alt="Twin Lighthouses" style="animation-delay:.5s"/>
+  </div>
+  <div class="editorial-text" style="direction:ltr">
+    <span class="editorial-num">02</span>
+    <p class="text-xs font-bold uppercase tracking-widest mb-5 sr" style="color:var(--gold)">Guishan Island · 桂山岛</p>
+    <h2 class="text-3xl md:text-4xl font-bold leading-snug mb-6 sr d1 text-white" style="font-family:'Playfair Display',serif">
+      "Between two lighthouses,<br>the sea<br><em style="color:var(--gold)">opened up."</em>
+    </h2>
+    <p class="leading-relaxed mb-6 sr d2" style="color:rgba(255,255,255,.55);">
+      A green lighthouse and a red one guard the harbor mouth. Cargo ships passed through the gap like slow giants. The ocean beyond was immense and blue.
+    </p>
+    <p class="text-sm italic sr d3" style="font-family:'Playfair Display',serif;color:var(--gold);">
+      "She would have stared at the horizon and asked for snacks."
+    </p>
+  </div>
+</div>
+
+<!-- GLASS STATS BAR ─────────────────────────────── -->
+<div class="glass-bar py-10" style="background:linear-gradient(135deg,#070300,#160800 30%,#3A1000 65%,#6B2800)">
+  <div class="max-w-5xl mx-auto px-5 grid grid-cols-2 md:grid-cols-4 gap-6 text-center sr">
+    <div>
+      <div class="text-4xl md:text-5xl font-bold mb-1 text-white" style="font-family:'Playfair Display',serif">8+</div>
+      <div class="text-xs uppercase tracking-widest" style="color:var(--gold)">Cities Visited</div>
+    </div>
+    <div>
+      <div class="text-4xl md:text-5xl font-bold mb-1 text-white" style="font-family:'Playfair Display',serif">197</div>
+      <div class="text-xs uppercase tracking-widest" style="color:var(--gold)">Travel Photos</div>
+    </div>
+    <div>
+      <div class="text-4xl md:text-5xl font-bold mb-1 text-white" style="font-family:'Playfair Display',serif">0</div>
+      <div class="text-xs uppercase tracking-widest" style="color:var(--gold)">Photos with Pet</div>
+    </div>
+    <div>
+      <div class="text-4xl md:text-5xl font-bold mb-1" style="color:var(--gold);font-family:'Playfair Display',serif">∞</div>
+      <div class="text-xs uppercase tracking-widest" style="color:var(--gold)">Memories to Make</div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<div class="text-center py-20 md:py-28 px-5">
+  <div class="max-w-2xl mx-auto sr">
+    <p class="text-4xl md:text-6xl font-bold leading-snug mb-6 text-gray-900">
+      "The best sunrise<br>is the one<br><em style="color:var(--gold)">shared."</em>
+    </p>
+    <p class="text-gray-400 text-lg mb-10">You have the photos. We have the magic.</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <button onclick="showPage('create')" class="px-10 py-4 rounded-full font-semibold text-white text-base hover:scale-105 transition shadow-lg" style="background:var(--gold)">Add My Pet to the Journey &#x1F43E;</button>
+      <button onclick="showPage('memorybook')" class="px-10 py-4 rounded-full font-semibold text-base border-2 hover:bg-gray-50 transition" style="border-color:var(--gold);color:var(--gold)">Open Memory Book &#x1F4D6;</button>
+    </div>
+  </div>
+</div>
+
+</section>
+
+<!-- ═══ FOOTPRINT ══════════════════════════════════ -->
+<section id="page-footprint" class="page-section hidden">
+<div class="pt-16" style="background:#080E18;min-height:100vh;">
+
+  <!-- Header -->
+  <div class="text-center py-16 px-5 relative overflow-hidden">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(200,164,105,.15),transparent 65%)"></div>
+    <div class="relative z-10">
+      <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:var(--gold)">My Travel Footprint · 旅行足迹</p>
+      <h1 class="text-4xl md:text-6xl font-bold text-white mb-4" style="font-family:'Playfair Display',serif">
+        每一步，都算数
+      </h1>
+      <p class="text-white/50 text-lg max-w-xl mx-auto">
+        From Shenyang in winter to Zhuhai in spring, from the sunset at Dongshan to the rooftops of Hong Kong — every city leaves a mark.
+      </p>
+      <!-- Stats row -->
+      <div class="flex justify-center gap-10 mt-10">
+        <div class="text-center"><div class="text-3xl font-bold text-white" style="font-family:'Playfair Display',serif" id="fp-cities">0</div><div class="text-xs text-white/40 mt-1 uppercase tracking-widest">Cities</div></div>
+        <div class="text-center"><div class="text-3xl font-bold text-white" style="font-family:'Playfair Display',serif" id="fp-provs">0</div><div class="text-xs text-white/40 mt-1 uppercase tracking-widest">Provinces</div></div>
+        <div class="text-center"><div class="text-3xl font-bold text-white" style="font-family:'Playfair Display',serif" id="fp-km">0</div><div class="text-xs text-white/40 mt-1 uppercase tracking-widest">km Travelled</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- China Map SVG with pins -->
+  <div class="relative max-w-5xl mx-auto px-4 pb-10" style="height:520px;">
+    <!-- Map background grid -->
+    <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 60px),repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 50px);border-radius:24px;"></div>
+
+    <!-- Simplified China SVG outline -->
+    <svg viewBox="0 0 900 480" class="absolute inset-0 w-full h-full" style="opacity:.18">
+      <path fill="none" stroke="#C8A469" stroke-width="1.5"
+        d="M180,60 L220,40 L280,35 L340,50 L400,38 L460,45 L520,30 L600,55 L650,40 L700,60 L730,90 L720,130 L740,160 L760,150 L800,170 L820,200 L800,240 L780,260 L760,300 L720,320 L700,360 L660,380 L620,400 L580,420 L540,410 L500,430 L460,420 L420,400 L380,410 L340,390 L300,380 L260,360 L220,340 L200,300 L170,270 L150,240 L140,200 L130,170 L150,140 L140,110 L160,80 Z"/>
+      <!-- Taiwan -->
+      <ellipse cx="720" cy="360" rx="12" ry="22" fill="none" stroke="#C8A469" stroke-width="1"/>
+      <!-- Hainan -->
+      <ellipse cx="600" cy="440" rx="18" ry="12" fill="none" stroke="#C8A469" stroke-width="1"/>
+    </svg>
+
+    <!-- City pins - real destinations from May's travel photos -->
+    <!-- Shenyang (沈阳) ~left:74%, top:21% -->
+    <div class="fp-pin active" data-city="沈阳·浑河公园" data-en="Shenyang" data-date="DEC 2024" data-img="pawsport-assets/travel-shenyang-ice.jpg" data-desc="冰封浑河，金色暮光，雪地里的辽宁" style="left:74%;top:21%"></div>
+    <!-- Tibet/Grassland (西藏/川西草地) ~left:27%, top:50% -->
+    <div class="fp-pin" data-city="藏区·川西草地" data-en="Tibet Plateau" data-date="2024" data-img="pawsport-assets/travel-tibet-costume.jpg" data-desc="绿山如毯，汉服飞扬，天地无际" style="left:27%;top:50%"></div>
+    <!-- Cypress Lake (落羽松湖) ~left:60%, top:56% -->
+    <div class="fp-pin" data-city="落羽松秘境" data-en="Cypress Lake" data-date="2024" data-img="pawsport-assets/travel-lake-cypress.jpg" data-desc="水中杉树，落日金光，梦幻南方湖泊" style="left:59%;top:55%"></div>
+    <!-- Dongshan Island (东山岛) ~left:68%, top:65% -->
+    <div class="fp-pin" data-city="东山岛" data-en="Dongshan Island" data-date="2024" data-img="pawsport-assets/travel-dongshan-sunset.jpg" data-desc="岛屿剪影，渔船入画，最美夕阳海岸" style="left:67%;top:64%"></div>
+    <!-- Guangzhou (广州) ~left:61%, top:72% -->
+    <div class="fp-pin" data-city="广州·石室圣心大教堂" data-en="Guangzhou" data-date="2024" data-img="pawsport-assets/travel-guangzhou-cathedral.jpg" data-desc="哥特式双塔，百年历史，穿花裙的少女" style="left:61%;top:71%"></div>
+    <!-- Zhuhai/Guishan (珠海·桂山岛) ~left:59%, top:75% -->
+    <div class="fp-pin" data-city="珠海·桂山岛" data-en="Zhuhai · Guishan" data-date="APR 2026" data-img="pawsport-assets/travel-guishan-lighthouse.jpg" data-desc="双灯塔守望，地中海风情，海风与紫裙" style="left:59%;top:75%"></div>
+    <!-- Hong Kong (香港) ~left:63%, top:75% -->
+    <div class="fp-pin" data-city="香港" data-en="Hong Kong" data-date="2024" data-img="pawsport-assets/travel-hongkong-pool.jpg" data-desc="维港无边际，天空之城，云端泳池" style="left:63%;top:74%"></div>
+    <!-- Hanfu/Ancient town ~left:55%, top:61% -->
+    <div class="fp-pin" data-city="古城穿汉服" data-en="Hanfu Old Town" data-date="2024" data-img="pawsport-assets/travel-tibet-costume.jpg" data-desc="朱门木锁，汉服入镜，古意悠然" style="left:55%;top:61%"></div>
+
+    <!-- Tooltip popup -->
+    <div id="fp-tooltip" style="display:none;position:absolute;z-index:50;pointer-events:none;">
+      <div style="background:rgba(8,14,24,.96);border:1px solid rgba(200,164,105,.4);border-radius:16px;padding:0;overflow:hidden;width:240px;box-shadow:0 20px 60px rgba(0,0,0,.7);">
+        <div id="fpt-img" style="height:120px;background:#1a2030;overflow:hidden;">
+          <img id="fpt-photo" src="" style="width:100%;height:100%;object-fit:cover;opacity:.9"/>
+        </div>
+        <div style="padding:12px 14px;">
+          <div id="fpt-city" style="color:white;font-weight:700;font-size:15px;font-family:'Playfair Display',serif;"></div>
+          <div id="fpt-en" style="color:rgba(200,164,105,.8);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin:2px 0 6px;"></div>
+          <div id="fpt-desc" style="color:rgba(255,255,255,.5);font-size:11px;line-height:1.5;"></div>
+          <div id="fpt-date" style="color:rgba(200,164,105,.6);font-size:10px;margin-top:6px;font-weight:500;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Zone -->
+  <div class="max-w-5xl mx-auto px-4 pb-6">
+    <div id="fp-upload-zone" style="border:2px dashed rgba(200,164,105,.4);border-radius:20px;padding:40px 20px;text-align:center;cursor:pointer;transition:all .2s;background:rgba(200,164,105,.03);"
+         onclick="document.getElementById('fp-file-input').click()"
+         ondragover="event.preventDefault();this.style.borderColor='#C8A469';this.style.background='rgba(200,164,105,.08)'"
+         ondragleave="this.style.borderColor='rgba(200,164,105,.4)';this.style.background='rgba(200,164,105,.03)'"
+         ondrop="fpHandleDrop(event)">
+      <div style="font-size:48px;margin-bottom:12px;">📸</div>
+      <p style="color:white;font-size:18px;font-weight:700;font-family:'Playfair Display',serif;margin-bottom:6px;">上传你的旅行照片</p>
+      <p style="color:rgba(255,255,255,.4);font-size:13px;">拖拽照片到这里，或点击选择 · 支持多张同时上传</p>
+      <input type="file" id="fp-file-input" accept="image/*" multiple style="display:none" onchange="fpHandleFiles(this.files)"/>
+    </div>
+  </div>
+
+  <!-- City cards grid -->
+  <div class="max-w-5xl mx-auto px-4 pb-20">
+    <p class="text-xs font-bold uppercase tracking-widest mb-8 text-center" style="color:var(--gold)">足迹相册 · Travel Gallery</p>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="fp-grid">
+      <!-- Generated by JS -->
+    </div>
+  </div>
+
+  <!-- Photo label modal -->
+  <div id="fp-modal" style="display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);align-items:center;justify-content:center;">
+    <div style="background:#0d1520;border:1px solid rgba(200,164,105,.3);border-radius:24px;padding:32px;width:90%;max-width:480px;">
+      <h3 style="color:white;font-family:'Playfair Display',serif;font-size:22px;margin-bottom:6px;">给这张照片打个标签</h3>
+      <p style="color:rgba(255,255,255,.4);font-size:13px;margin-bottom:20px;">填写拍摄城市，让足迹地图更完整</p>
+      <div id="fp-modal-preview" style="width:100%;height:200px;border-radius:14px;overflow:hidden;margin-bottom:20px;background:#1a2030;">
+        <img id="fp-modal-img" src="" style="width:100%;height:100%;object-fit:cover;"/>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+        <div>
+          <label style="color:rgba(255,255,255,.5);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:6px;">城市 City *</label>
+          <input id="fp-city-input" placeholder="如：大理、重庆、澳门" style="width:100%;background:#1a2030;border:1px solid rgba(200,164,105,.3);border-radius:10px;padding:10px 14px;color:white;font-size:14px;outline:none;" onfocus="this.style.borderColor='#C8A469'" onblur="this.style.borderColor='rgba(200,164,105,.3)'"/>
+        </div>
+        <div>
+          <label style="color:rgba(255,255,255,.5);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:6px;">英文名 English</label>
+          <input id="fp-en-input" placeholder="Dali / Chongqing" style="width:100%;background:#1a2030;border:1px solid rgba(200,164,105,.3);border-radius:10px;padding:10px 14px;color:white;font-size:14px;outline:none;" onfocus="this.style.borderColor='#C8A469'" onblur="this.style.borderColor='rgba(200,164,105,.3)'"/>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;">
+        <div>
+          <label style="color:rgba(255,255,255,.5);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:6px;">时间 Date</label>
+          <input id="fp-date-input" placeholder="如：JUN 2024" style="width:100%;background:#1a2030;border:1px solid rgba(200,164,105,.3);border-radius:10px;padding:10px 14px;color:white;font-size:14px;outline:none;" onfocus="this.style.borderColor='#C8A469'" onblur="this.style.borderColor='rgba(200,164,105,.3)'"/>
+        </div>
+        <div>
+          <label style="color:rgba(255,255,255,.5);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:6px;">一句话描述</label>
+          <input id="fp-desc-input" placeholder="那里的风，那里的光" style="width:100%;background:#1a2030;border:1px solid rgba(200,164,105,.3);border-radius:10px;padding:10px 14px;color:white;font-size:14px;outline:none;" onfocus="this.style.borderColor='#C8A469'" onblur="this.style.borderColor='rgba(200,164,105,.3)'"/>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;">
+        <button onclick="fpModalSkip()" style="flex:1;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:transparent;color:rgba(255,255,255,.5);font-size:14px;cursor:pointer;">跳过</button>
+        <button onclick="fpModalConfirm()" style="flex:2;padding:12px;border-radius:12px;background:var(--gold);border:none;color:#0d0d0d;font-weight:700;font-size:14px;cursor:pointer;">添加到足迹 ✓</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<style>
+.fp-pin{
+  position:absolute;width:14px;height:14px;border-radius:50%;
+  background:rgba(200,164,105,.35);border:2px solid rgba(200,164,105,.6);
+  cursor:pointer;transition:all .2s;transform:translate(-50%,-50%);
+}
+.fp-pin::after{
+  content:'';position:absolute;inset:-5px;border-radius:50%;
+  border:1.5px solid rgba(200,164,105,.25);animation:pingPin 2.2s ease-out infinite;
+}
+.fp-pin.active,.fp-pin:hover{
+  background:var(--gold);border-color:var(--gold);transform:translate(-50%,-50%) scale(1.4);box-shadow:0 0 18px rgba(200,164,105,.6);
+}
+@keyframes pingPin{0%{transform:scale(1);opacity:.5}100%{transform:scale(2.5);opacity:0}}
+</style>
+
+<script>
+(function(){
+  const cities=[
+    {city:'沈阳·浑河公园',en:'Shenyang',date:'DEC 2024',img:'pawsport-assets/travel-shenyang-ice.jpg',desc:'冰封浑河，金色暮光，雪地里的辽宁'},
+    {city:'藏区·川西草地',en:'Tibet Plateau',date:'2024',img:'pawsport-assets/travel-tibet-costume.jpg',desc:'绿山如毯，汉服飞扬，天地无际'},
+    {city:'东山岛',en:'Dongshan Island',date:'2024',img:'pawsport-assets/travel-dongshan-sunset.jpg',desc:'岛屿剪影，渔船入画，最美夕阳海岸'},
+    {city:'广州·石室圣心',en:'Guangzhou',date:'2024',img:'pawsport-assets/travel-guangzhou-cathedral.jpg',desc:'哥特式双塔，百年历史，穿花裙的少女'},
+    {city:'珠海·桂山岛',en:'Zhuhai · Guishan',date:'APR 2026',img:'pawsport-assets/travel-guishan-lighthouse.jpg',desc:'双灯塔守望，地中海风情，海风与紫裙'},
+    {city:'香港',en:'Hong Kong',date:'2024',img:'pawsport-assets/travel-hongkong-pool.jpg',desc:'维港无边际，天空之城，云端泳池'},
+    {city:'落羽松秘境',en:'Cypress Lake',date:'2024',img:'pawsport-assets/travel-lake-cypress.jpg',desc:'水中杉树，落日金光，梦幻南方湖泊'},
+    {city:'古城穿汉服',en:'Hanfu Old Town',date:'2024',img:'pawsport-assets/travel-tibet-costume.jpg',desc:'朱门木锁，汉服入镜，古意悠然'},
+  ];
+
+  /* Build grid */
+  const grid=document.getElementById('fp-grid');
+  function addCardToGrid(c){
+    const d=document.createElement('div');
+    d.style.cssText='position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1;cursor:pointer;';
+    d.innerHTML=`<img src="${c.img}" style="width:100%;height:100%;object-fit:cover;transition:transform .4s;display:block;"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,transparent 55%);"></div>
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:10px 12px;">
+        <div style="color:white;font-weight:700;font-size:13px;font-family:'Playfair Display',serif;">${c.city||'未命名'}</div>
+        <div style="color:rgba(200,164,105,.8);font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;">${(c.en||'')}${c.date?' · '+c.date:''}</div>
+      </div>
+      ${c.uploaded?`<div style="position:absolute;top:8px;right:8px;background:rgba(200,164,105,.9);border-radius:20px;padding:2px 8px;font-size:9px;font-weight:700;color:#0d0d0d;">MY PHOTO</div>`:''}`;
+    d.addEventListener('mouseenter',()=>d.querySelector('img').style.transform='scale(1.07)');
+    d.addEventListener('mouseleave',()=>d.querySelector('img').style.transform='');
+    if(grid) grid.prepend(d);
+  }
+  if(grid) cities.forEach(c=>addCardToGrid(c));
+
+  /* ── Upload logic ─────────────────────────────── */
+  let uploadQueue=[], uploadIdx=0, pendingDataURL='';
+
+  window.fpHandleFiles=function(files){
+    uploadQueue=Array.from(files);
+    uploadIdx=0;
+    fpProcessNext();
+  };
+  window.fpHandleDrop=function(e){
+    e.preventDefault();
+    document.getElementById('fp-upload-zone').style.borderColor='rgba(200,164,105,.4)';
+    document.getElementById('fp-upload-zone').style.background='rgba(200,164,105,.03)';
+    fpHandleFiles(e.dataTransfer.files);
+  };
+  function fpProcessNext(){
+    if(uploadIdx>=uploadQueue.length) return;
+    const file=uploadQueue[uploadIdx];
+    const reader=new FileReader();
+    reader.onload=function(e){
+      pendingDataURL=e.target.result;
+      document.getElementById('fp-modal-img').src=pendingDataURL;
+      document.getElementById('fp-city-input').value='';
+      document.getElementById('fp-en-input').value='';
+      document.getElementById('fp-date-input').value='';
+      document.getElementById('fp-desc-input').value='';
+      const modal=document.getElementById('fp-modal');
+      modal.style.display='flex';
+      // Auto-focus city input
+      setTimeout(()=>document.getElementById('fp-city-input').focus(),100);
+    };
+    reader.readAsDataURL(file);
+  }
+  window.fpModalConfirm=function(){
+    const city=document.getElementById('fp-city-input').value.trim()||'旅行地';
+    const en=document.getElementById('fp-en-input').value.trim();
+    const date=document.getElementById('fp-date-input').value.trim();
+    const desc=document.getElementById('fp-desc-input').value.trim();
+    addCardToGrid({img:pendingDataURL,city,en,date,desc,uploaded:true});
+    document.getElementById('fp-modal').style.display='none';
+    uploadIdx++;
+    fpProcessNext();
+  };
+  window.fpModalSkip=function(){
+    addCardToGrid({img:pendingDataURL,city:'',en:'',date:'',uploaded:true});
+    document.getElementById('fp-modal').style.display='none';
+    uploadIdx++;
+    fpProcessNext();
+  };
+  // Close modal on backdrop click
+  document.getElementById('fp-modal').addEventListener('click',function(e){
+    if(e.target===this) fpModalSkip();
+  });
+  // Enter key confirms
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Enter' && document.getElementById('fp-modal').style.display==='flex') fpModalConfirm();
+  });
+
+  /* Animate stats counter */
+  function animCount(el,target,suffix){
+    let n=0,step=Math.ceil(target/40);
+    const t=setInterval(()=>{n=Math.min(n+step,target);el.textContent=n+(suffix||'');if(n>=target)clearInterval(t);},40);
+  }
+
+  /* Trigger counter when section shown — hooked via custom event */
+  document.addEventListener('footprintShown',()=>{
+    animCount(document.getElementById('fp-cities'),8,'');
+    animCount(document.getElementById('fp-provs'),6,'');
+    animCount(document.getElementById('fp-km'),14200,'');
+  });
+
+  /* Pin tooltips */
+  document.addEventListener('DOMContentLoaded',()=>{
+    const tooltip=document.getElementById('fp-tooltip');
+    document.querySelectorAll('.fp-pin').forEach(pin=>{
+      pin.addEventListener('mouseenter',function(e){
+        const r=this.parentElement.getBoundingClientRect();
+        const pr=this.getBoundingClientRect();
+        const left=pr.left-r.left+20;
+        const top=pr.top-r.top-10;
+        document.getElementById('fpt-city').textContent=this.dataset.city;
+        document.getElementById('fpt-en').textContent=this.dataset.en+' · '+this.dataset.date;
+        document.getElementById('fpt-desc').textContent=this.dataset.desc;
+        document.getElementById('fpt-photo').src=this.dataset.img;
+        tooltip.style.left=Math.min(left,this.parentElement.offsetWidth-260)+'px';
+        tooltip.style.top=Math.max(top-130,10)+'px';
+        tooltip.style.display='block';
+        this.classList.add('active');
+      });
+      pin.addEventListener('mouseleave',function(){
+        tooltip.style.display='none';
+        if(!this.dataset.permanent) this.classList.remove('active');
+      });
+    });
+  });
+})();
+</script>
+
+<!-- ═══ CREATE ══════════════════════════════════════ -->
+<section id="page-create" class="page-section hidden">
+  <div class="pt-20">
+    <div class="relative py-16 text-center overflow-hidden">
+      <div style="position:absolute;inset:0;background:url('pawsport-assets/travel-3.jpg') center/cover;opacity:.1"></div>
+      <div class="relative z-10">
+        <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:var(--gold)">Create Your Memory</p>
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-3">Let's Build the Photo</h1>
+        <p class="text-gray-500 text-lg">Your pet was always meant to be in this shot.</p>
+      </div>
+    </div>
+    <div class="max-w-2xl mx-auto px-5 pb-16">
+      <div class="mb-6 p-5 rounded-2xl border border-amber-100" style="background:#FFFBF3">
+        <p class="text-sm font-semibold text-gray-700 mb-3"><i class="fa fa-book mr-1" style="color:var(--gold)"></i> For your Memory Book</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="block text-xs text-gray-500 mb-1">Trip Name</label><input id="trip-name" type="text" placeholder="e.g. Dali Sunrise 2025" class="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-yellow-400 bg-white"/></div>
+          <div><label class="block text-xs text-gray-500 mb-1">Your Pet's Name</label><input id="pet-name" type="text" placeholder="e.g. Mochi" class="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-yellow-400 bg-white"/></div>
+        </div>
+        <div class="mt-3"><label class="block text-xs text-gray-500 mb-1">A note to your pet (optional)</label><textarea id="pet-note" rows="2" placeholder="Mochi, the sunrise here was exactly your shade of gold..." class="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-yellow-400 bg-white resize-none"></textarea></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-7">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2"><i class="fa fa-camera mr-1" style="color:var(--gold)"></i> Travel Photo</label>
+          <div class="dz rounded-2xl bg-gray-50 relative flex items-center justify-center overflow-hidden" style="min-height:196px" id="zone-travel" onclick="document.getElementById('inp-t').click()">
+            <div id="ph-t" class="text-center py-8 px-4 pointer-events-none">
+              <div class="w-16 h-16 rounded-xl overflow-hidden mx-auto mb-3 shadow-sm opacity-50"><img src="pawsport-assets/hero.jpg" class="w-full h-full object-cover"/></div>
+              <p class="text-sm text-gray-600 font-medium">Click or drag to upload</p>
+              <p class="text-xs text-gray-400 mt-1">JPG &middot; PNG &middot; Max 10MB</p>
+            </div>
+            <img id="prev-t" class="hidden absolute inset-0 w-full h-full object-cover"/>
+            <input type="file" id="inp-t" class="hidden" accept="image/jpeg,image/png" onchange="handleFile(this,'prev-t','ph-t')"/>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2"><i class="fa fa-paw mr-1" style="color:var(--gold)"></i> Pet Photo</label>
+          <div class="dz rounded-2xl bg-gray-50 relative flex items-center justify-center overflow-hidden" style="min-height:196px" id="zone-pet" onclick="document.getElementById('inp-p').click()">
+            <div id="ph-p" class="text-center py-8 px-4 pointer-events-none">
+              <div class="grid grid-cols-2 gap-1.5 w-24 mx-auto mb-3">
+                <div class="aspect-square rounded-lg overflow-hidden shadow-sm"><img src="pawsport-assets/cat-1.jpg" class="w-full h-full object-cover opacity-60"/></div>
+                <div class="aspect-square rounded-lg overflow-hidden shadow-sm"><img src="pawsport-assets/dog-1.jpg" class="w-full h-full object-cover opacity-60"/></div>
+              </div>
+              <p class="text-sm text-gray-600 font-medium">Click or drag to upload</p>
+              <p class="text-xs text-gray-400 mt-1">JPG &middot; PNG &middot; Max 10MB</p>
+            </div>
+            <img id="prev-p" class="hidden absolute inset-0 w-full h-full object-cover"/>
+            <input type="file" id="inp-p" class="hidden" accept="image/jpeg,image/png" onchange="handleFile(this,'prev-p','ph-p')"/>
+          </div>
+        </div>
+      </div>
+      <div class="mb-7">
+        <label class="block text-sm font-semibold text-gray-700 mb-3"><i class="fa fa-map-marker mr-1" style="color:var(--gold)"></i> Travel Scene</label>
+        <div class="flex flex-wrap gap-2">
+          <button class="sc border border-gray-200 rounded-full px-4 py-2 text-sm text-gray-600 active" data-scene="Beach" data-grad="linear-gradient(145deg,#f7971e,#ffd200)" data-emoji="&#x1F3D6;&#xFE0F;&#x1F43E;">&#x1F3D6;&#xFE0F; Beach</button>
+          <button class="sc border border-gray-200 rounded-full px-4 py-2 text-sm text-gray-600" data-scene="Mountain" data-grad="linear-gradient(145deg,#43b89c,#3b82f6)" data-emoji="&#x1F3D4;&#xFE0F;&#x1F431;">&#x1F3D4;&#xFE0F; Mountain</button>
+          <button class="sc border border-gray-200 rounded-full px-4 py-2 text-sm text-gray-600" data-scene="City" data-grad="linear-gradient(145deg,#667eea,#764ba2)" data-emoji="&#x1F306;&#x1F415;">&#x1F306; City</button>
+          <button class="sc border border-gray-200 rounded-full px-4 py-2 text-sm text-gray-600" data-scene="Road Trip" data-grad="linear-gradient(145deg,#4facfe,#00f2fe)" data-emoji="&#x1F697;&#x1F436;">&#x1F697; Road Trip</button>
+          <button class="sc border border-gray-200 rounded-full px-4 py-2 text-sm text-gray-600" data-scene="Sunrise" data-grad="linear-gradient(145deg,#FF6B35,#F5C842)" data-emoji="&#x1F305;&#x1F43E;">&#x1F305; Sunrise</button>
+        </div>
+      </div>
+      <p class="text-xs text-gray-400 mb-5 flex items-center gap-1.5"><i class="fa fa-lock" style="color:var(--gold)"></i> All images auto-deleted within 24 hours &middot; GDPR compliant</p>
+      <div id="prg-wrap" class="hidden mb-4">
+        <div class="flex justify-between text-xs text-gray-500 mb-1.5"><span id="prg-lbl">Analyzing your photos...</span><span id="prg-pct">0%</span></div>
+        <div class="h-1.5 bg-gray-200 rounded-full overflow-hidden"><div id="prg-bar" class="h-full rounded-full transition-all duration-300" style="width:0%;background:var(--gold)"></div></div>
+      </div>
+      <button id="gen-btn" onclick="generatePhoto()" class="w-full py-4 rounded-2xl font-semibold text-base flex items-center justify-center gap-2 transition shadow-lg hover:opacity-90" style="background:var(--ink);color:white">
+        <span id="btn-i">&#x2728;</span><span id="btn-t">Generate Together</span>
+      </button>
+      <div id="result" class="hidden mt-10" style="animation:fadeIn .5s ease">
+        <div class="text-center mb-5">
+          <h2 class="text-2xl font-bold text-gray-900">Your Memory is Ready! &#x1F389;</h2>
+          <p class="text-gray-500 text-sm mt-1">They were always meant to be in this photo.</p>
+        </div>
+        <div id="result-img" class="rounded-3xl overflow-hidden relative flex items-center justify-center mb-5" style="aspect-ratio:16/9">
+          <span style="font-size:76px">&#x2728;&#x1F43E;</span>
+          <div style="position:absolute;bottom:12px;right:14px;background:rgba(0,0,0,.42);backdrop-filter:blur(4px);color:white;font-size:11px;padding:4px 11px;border-radius:20px">&#x2728; AI Generated</div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+          <button class="border border-gray-200 bg-white py-3 rounded-2xl font-semibold text-sm flex items-center justify-center gap-1.5 hover:bg-gray-50 transition"><i class="fa fa-download" style="color:var(--gold)"></i> Free Download</button>
+          <button class="py-3 rounded-2xl font-semibold text-sm flex items-center justify-center gap-1.5 text-white hover:opacity-90 transition" style="background:var(--gold)"><i class="fa fa-star"></i> HD &mdash; $0.99</button>
+          <button onclick="openLetter()" class="py-3 rounded-2xl font-semibold text-sm flex items-center justify-center gap-1.5 hover:opacity-90 transition border-2" style="border-color:var(--ink);color:var(--ink)"><span>&#x1F4EE;</span> Pet's Letter</button>
+        </div>
+        <button onclick="addToBook()" class="w-full py-3 rounded-2xl font-semibold text-sm text-white flex items-center justify-center gap-2 hover:opacity-90 transition" style="background:linear-gradient(135deg,#C8A469,#A0784A)">
+          &#x1F4D6; Add to My Memory Book
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MEMORY BOOK ════════════════════════════════ -->
+<section id="page-memorybook" class="page-section hidden">
+  <div class="pt-20 pb-16">
+    <div class="relative py-16 overflow-hidden text-center">
+      <div style="position:absolute;inset:0;background:url('pawsport-assets/travel-dongshan-sunset.jpg') center/cover;opacity:.08"></div>
+      <div class="relative z-10">
+        <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:var(--gold)">Your Travel Journal</p>
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-3">Memory Book</h1>
+        <p class="text-gray-500 text-lg">Every trip you took. Every time they were with you in spirit.</p>
+      </div>
+    </div>
+    <div class="max-w-5xl mx-auto px-5">
+      <div class="flex gap-3 justify-center flex-wrap mb-10">
+        <button class="chapter-btn text-sm px-4 py-1.5 rounded-full font-medium transition border" style="background:var(--ink);color:white;border-color:var(--ink)" data-ch="0">All Chapters</button>
+        <button class="chapter-btn text-sm px-4 py-1.5 rounded-full font-medium transition border border-gray-200 text-gray-600" data-ch="1">&#x1F305; 东山岛</button>
+        <button class="chapter-btn text-sm px-4 py-1.5 rounded-full font-medium transition border border-gray-200 text-gray-600" data-ch="2">&#x2744;&#xFE0F; 沈阳</button>
+        <button class="chapter-btn text-sm px-4 py-1.5 rounded-full font-medium transition border border-gray-200 text-gray-600" data-ch="3">&#x26F5; 桂山岛</button>
+        <button class="chapter-btn text-sm px-4 py-1.5 rounded-full font-medium transition border border-gray-200 text-gray-600" data-ch="4">&#x26EA; 广州</button>
+        <button class="chapter-btn text-sm px-4 py-1.5 rounded-full font-medium transition border border-gray-200 text-gray-600" data-ch="5">&#x1F6F5; Ho Chi Minh</button>
+      </div>
+      <div id="book-spread" class="relative">
+        <div class="flex items-center justify-between mb-5">
+          <button id="btn-prev" onclick="prevPage()" class="flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-gray-900 transition" disabled><i class="fa fa-chevron-left"></i> Previous</button>
+          <p class="text-sm text-gray-400" id="page-counter">Chapter 1 of 5</p>
+          <button id="btn-next" onclick="nextPage()" class="flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-gray-900 transition">Next <i class="fa fa-chevron-right"></i></button>
+        </div>
+        <div id="book-pages" class="grid grid-cols-1 md:grid-cols-2 gap-0 shadow-2xl rounded-2xl overflow-hidden">
+          <div id="book-left" class="relative overflow-hidden" style="min-height:480px">
+            <img id="book-photo" src="pawsport-assets/hero.jpg" class="w-full h-full object-cover absolute inset-0 transition-opacity duration-500"/>
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(0,0,0,.6) 0%,transparent 50%)"></div>
+            <div id="book-stamp" class="stamp-widget absolute top-5 right-5 text-white text-center" style="border-color:rgba(255,255,255,.7)">
+              <span class="text-xl">&#x1F30A;</span>
+              <span class="text-xs font-bold block mt-0.5">DALI</span>
+              <span class="text-xs opacity-70">YUNNAN</span>
+            </div>
+            <div id="book-pet-overlay" class="absolute bottom-6 left-6 text-6xl" style="filter:drop-shadow(2px 4px 12px rgba(0,0,0,.6));transform:rotate(-8deg)">&#x1F431;</div>
+            <div class="absolute bottom-5 right-6 left-16 text-right">
+              <p id="book-date" class="text-white/60 text-xs mb-1">June 2024</p>
+              <p id="book-location" class="text-white font-semibold text-sm" style="font-family:'Playfair Display',serif">Erhai Lake, Dali</p>
+            </div>
+          </div>
+          <div class="bg-white p-8 md:p-10 flex flex-col justify-between" style="min-height:480px;background-image:repeating-linear-gradient(transparent,transparent 27px,#F0EDE6 28px);background-size:100% 28px;">
+            <div style="padding-left:24px;border-left:2px solid rgba(200,164,105,.3)">
+              <p id="book-chapter-num" class="text-xs font-bold uppercase tracking-widest mb-4" style="color:var(--gold)">Chapter 01</p>
+              <h2 id="book-title" class="text-2xl font-bold text-gray-900 mb-4 leading-snug" style="font-family:'Playfair Display',serif">"The Lake That Felt Like Home"</h2>
+              <p id="book-body" class="text-gray-600 text-sm leading-relaxed mb-6">I got up at 5:30am to watch the sunrise over Erhai Lake. The fog was sitting on the water. The mountains were invisible. Then, slowly, everything turned gold.<br><br>It was the most beautiful thing I've ever seen alone. That's the exact problem.</p>
+              <div class="rounded-2xl p-4" style="background:#FDF5E8;border-left:3px solid var(--gold)">
+                <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:var(--gold)">Mochi's Thoughts</p>
+                <p id="book-pet-thought" class="text-gray-600 leading-relaxed" style="font-family:'Caveat',cursive;font-size:15px">"Next time you wake up at 5:30am, WAKE ME UP TOO. That's the deal. I'm not negotiating. &#x1F43E;"</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between mt-6 pt-5 border-t border-gray-100">
+              <div class="flex items-center gap-2">
+                <img id="book-pet-img" src="pawsport-assets/cat-1.jpg" class="w-8 h-8 rounded-full object-cover shadow"/>
+                <p id="book-pet-caption" class="text-xs text-gray-500">Mochi missed the sunrise &#x1F43E;</p>
+              </div>
+              <p class="text-xs text-gray-300" style="font-family:'Playfair Display',serif;font-style:italic">WanderPaws</p>
+            </div>
+          </div>
+        </div>
+        <div style="position:absolute;top:10px;left:10px;right:10px;bottom:-10px;background:rgba(0,0,0,.08);border-radius:20px;z-index:-1;filter:blur(8px)"></div>
+      </div>
+      <div class="mt-14 hcm-card rounded-2xl overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-[1.05fr_.95fr]">
+          <div class="hcm-flip-photo">
+            <img id="hcm-page-img" src="pawsport-assets/hcm-market.jpg" alt="Ben Thanh Market in Ho Chi Minh City"/>
+            <div class="absolute left-6 bottom-6 right-6 z-10 text-white">
+              <p id="hcm-page-tag" class="text-xs uppercase tracking-widest font-bold mb-2" style="color:#F5D090">Stop 01 / Morning Market</p>
+              <h3 id="hcm-page-title" class="text-3xl md:text-4xl font-bold mb-2">Ben Thanh before the heat</h3>
+              <p id="hcm-page-note" class="text-sm text-white/70 max-w-md">Start in District 1 while the city is still soft around the edges.</p>
+            </div>
+          </div>
+          <div id="hcm-postcard" class="hcm-postcard p-7 md:p-9 flex flex-col justify-between" style="background-image:repeating-linear-gradient(transparent,transparent 27px,#F0EDE6 28px);background-size:100% 28px;">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-7">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:var(--gold)">Ho Chi Minh Travel Flipbook</p>
+                  <h2 class="text-3xl font-bold text-gray-900 leading-tight">A Saigon day, folded into pages</h2>
+                </div>
+                <div class="stamp-widget text-center shrink-0" style="color:var(--gold)">
+                  <span class="text-xl">&#x2708;&#xFE0F;</span>
+                  <span class="text-xs font-bold block mt-0.5">SGN</span>
+                  <span class="text-xs opacity-70">VIETNAM</span>
+                </div>
+              </div>
+              <p id="hcm-page-body" class="text-gray-600 text-sm leading-relaxed mb-6">从滨城市场开始，把咖啡香、摩托车声和法式老建筑都收进一本小册子。白天看街巷的热闹，傍晚去西贡河边等灯亮起来。</p>
+              <div class="grid grid-cols-2 gap-3 mb-6">
+                <button class="hcm-chip active border border-gray-200 rounded-full px-3 py-2 text-xs font-semibold transition" data-hcm="0">Market</button>
+                <button class="hcm-chip border border-gray-200 rounded-full px-3 py-2 text-xs font-semibold text-gray-600 transition" data-hcm="1">Coffee</button>
+                <button class="hcm-chip border border-gray-200 rounded-full px-3 py-2 text-xs font-semibold text-gray-600 transition" data-hcm="2">River Night</button>
+                <button class="hcm-chip border border-gray-200 rounded-full px-3 py-2 text-xs font-semibold text-gray-600 transition" data-hcm="3">Old Saigon</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-5 border-t border-gray-100">
+              <button onclick="hcmPrev()" class="w-10 h-10 rounded-full border border-gray-200 text-gray-500 hover:text-gray-900 hover:bg-gray-50 transition" aria-label="Previous Ho Chi Minh page"><i class="fa fa-chevron-left"></i></button>
+              <p id="hcm-counter" class="text-xs text-gray-400">Page 1 of 4</p>
+              <button onclick="hcmNext()" class="w-10 h-10 rounded-full border border-gray-200 text-gray-500 hover:text-gray-900 hover:bg-gray-50 transition" aria-label="Next Ho Chi Minh page"><i class="fa fa-chevron-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-12">
+        <div class="inline-flex items-center gap-6 bg-white rounded-3xl px-8 py-6 shadow-sm border border-gray-100">
+          <div class="text-4xl">&#x1F4D6;</div>
+          <div class="text-left"><p class="font-bold text-gray-900 mb-1">Add your own chapter</p><p class="text-sm text-gray-500">Upload a photo and create a new memory</p></div>
+          <button onclick="showPage('create')" class="px-6 py-2.5 rounded-full text-sm font-semibold text-white hover:opacity-90 transition whitespace-nowrap" style="background:var(--gold)">+ New Chapter</button>
+        </div>
+      </div>
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 text-center border border-gray-100 shadow-sm hover:shadow-md transition cursor-pointer"><div class="text-3xl mb-2">&#x1F4C4;</div><p class="font-semibold text-gray-800 text-sm">Download as PDF</p><p class="text-xs text-gray-400 mt-1">Print-ready journal</p></div>
+        <div class="bg-white rounded-2xl p-5 text-center border border-gray-100 shadow-sm hover:shadow-md transition cursor-pointer"><div class="text-3xl mb-2">&#x1F517;</div><p class="font-semibold text-gray-800 text-sm">Share Book Link</p><p class="text-xs text-gray-400 mt-1">Let friends read your story</p></div>
+        <div class="bg-white rounded-2xl p-5 text-center border border-gray-100 shadow-sm hover:shadow-md transition cursor-pointer"><div class="text-3xl mb-2">&#x1F5A8;&#xFE0F;</div><p class="font-semibold text-gray-800 text-sm">Order Printed Book</p><p class="text-xs text-gray-400 mt-1">A real hardcover to keep</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COMMUNITY ══════════════════════════════════ -->
+<section id="page-community" class="page-section hidden">
+  <div class="pt-24 pb-16">
+    <div class="relative py-16 overflow-hidden text-center">
+      <div style="position:absolute;inset:0;background:url('pawsport-assets/travel-dongshan-sunset.jpg') center/cover;opacity:.1"></div>
+      <div class="relative z-10"><p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:var(--gold)">Community Gallery</p><h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-3">Every Journey, Together</h1><p class="text-gray-500 text-lg">12,000+ memories created. Yours is next.</p></div>
+    </div>
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="flex flex-wrap gap-2 justify-center mb-10">
+        <button class="bg-gray-900 text-white rounded-full px-4 py-1.5 text-sm font-medium">All</button>
+        <button class="bg-white border border-gray-200 text-gray-600 rounded-full px-4 py-1.5 text-sm hover:bg-gray-50">&#x1F305; Sunrise</button>
+        <button class="bg-white border border-gray-200 text-gray-600 rounded-full px-4 py-1.5 text-sm hover:bg-gray-50">&#x1F3D4;&#xFE0F; Mountain</button>
+        <button class="bg-white border border-gray-200 text-gray-600 rounded-full px-4 py-1.5 text-sm hover:bg-gray-50">&#x1F306; City</button>
+        <button class="bg-white border border-gray-200 text-gray-600 rounded-full px-4 py-1.5 text-sm hover:bg-gray-50">&#x1F697; Road Trip</button>
+      </div>
+      <div class="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+        <div class="break-inside-avoid bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition"><div style="height:190px;overflow:hidden"><img src="pawsport-assets/travel-chongqing.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/></div><div class="p-3"><p class="text-sm font-semibold text-gray-800">Chongqing Night + Luna</p><p class="text-xs text-gray-400 mt-0.5">#WanderPaws &middot; City</p><div class="flex justify-between items-center mt-2"><span class="text-xs text-gray-400">@sarah_travels</span><button class="text-gray-400 hover:text-red-500 text-xs flex gap-1 items-center" onclick="toggleLike(this)"><i class="fa fa-heart-o"></i> 342</button></div></div></div>
+        <div class="break-inside-avoid bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition"><div style="height:230px;overflow:hidden"><img src="pawsport-assets/hero.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/></div><div class="p-3"><p class="text-sm font-semibold text-gray-800">Dali Sunrise + Luna</p><p class="text-xs mt-0.5 font-medium" style="color:var(--gold)">&#x2B50; Staff Pick</p><div class="flex justify-between items-center mt-2"><span class="text-xs text-gray-400">@may.wanders</span><button class="text-gray-400 hover:text-red-500 text-xs flex gap-1 items-center" onclick="toggleLike(this)"><i class="fa fa-heart-o"></i> 1.2k</button></div></div></div>
+        <div class="break-inside-avoid bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition"><div style="height:190px;overflow:hidden"><img src="pawsport-assets/travel-3.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/></div><div class="p-3"><p class="text-sm font-semibold text-gray-800">Harbin Ice + Biscuit</p><p class="text-xs text-gray-400 mt-0.5">#WanderPaws &middot; City</p><div class="flex justify-between items-center mt-2"><span class="text-xs text-gray-400">@northern.road</span><button class="text-gray-400 hover:text-red-500 text-xs flex gap-1 items-center" onclick="toggleLike(this)"><i class="fa fa-heart-o"></i> 891</button></div></div></div>
+        <div class="break-inside-avoid bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition"><div style="height:210px;overflow:hidden"><img src="pawsport-assets/cat-2.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/></div><div class="p-3"><p class="text-sm font-semibold text-gray-800">Golden Cat + Mountain &#x2728;</p><p class="text-xs mt-0.5 font-medium" style="color:var(--gold)">&#x2B50; Staff Pick</p><div class="flex justify-between items-center mt-2"><span class="text-xs text-gray-400">@golden.paws</span><button class="text-gray-400 hover:text-red-500 text-xs flex gap-1 items-center" onclick="toggleLike(this)"><i class="fa fa-heart-o"></i> 3.4k</button></div></div></div>
+        <div class="break-inside-avoid bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition"><div style="height:200px;overflow:hidden"><img src="pawsport-assets/travel-5.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/></div><div class="p-3"><p class="text-sm font-semibold text-gray-800">Anhui Village + Oreo</p><p class="text-xs text-gray-400 mt-0.5">#WanderPaws &middot; Cabin</p><div class="flex justify-between items-center mt-2"><span class="text-xs text-gray-400">@wander.china</span><button class="text-gray-400 hover:text-red-500 text-xs flex gap-1 items-center" onclick="toggleLike(this)"><i class="fa fa-heart-o"></i> 674</button></div></div></div>
+        <div class="break-inside-avoid bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition"><div style="height:220px;overflow:hidden"><img src="pawsport-assets/travel-4.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/></div><div class="p-3"><p class="text-sm font-semibold text-gray-800">Yulong Snow + Coco</p><p class="text-xs text-gray-400 mt-0.5">#WanderPaws &middot; Mountain</p><div class="flex justify-between items-center mt-2"><span class="text-xs text-gray-400">@lily.hikes</span><button class="text-gray-400 hover:text-red-500 text-xs flex gap-1 items-center" onclick="toggleLike(this)"><i class="fa fa-heart-o"></i> 2.1k</button></div></div></div>
+        <div class="break-inside-avoid bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition"><div style="height:190px;overflow:hidden"><img src="pawsport-assets/cat-1.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/></div><div class="p-3"><p class="text-sm font-semibold text-gray-800">Golden Cat + Sunrise &#x1F305;</p><p class="text-xs text-gray-400 mt-0.5">#WanderPaws &middot; Sunrise</p><div class="flex justify-between items-center mt-2"><span class="text-xs text-gray-400">@cat.jet.set</span><button class="text-gray-400 hover:text-red-500 text-xs flex gap-1 items-center" onclick="toggleLike(this)"><i class="fa fa-heart-o"></i> 1.6k</button></div></div></div>
+        <div class="break-inside-avoid bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition"><div style="height:190px;overflow:hidden"><img src="pawsport-assets/travel-6.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/></div><div class="p-3"><p class="text-sm font-semibold text-gray-800">Dali Dawn + Dog &#x1F436;</p><p class="text-xs text-gray-400 mt-0.5">#WanderPaws &middot; Sunrise</p><div class="flex justify-between items-center mt-2"><span class="text-xs text-gray-400">@paws.abroad</span><button class="text-gray-400 hover:text-red-500 text-xs flex gap-1 items-center" onclick="toggleLike(this)"><i class="fa fa-heart-o"></i> 988</button></div></div></div>
+      </div>
+      <div class="text-center mt-10"><button class="border border-gray-200 text-gray-600 px-8 py-3 rounded-full hover:bg-gray-50 transition text-sm font-medium">Load More</button></div>
+      <div class="mt-14 rounded-3xl p-10 text-center relative overflow-hidden" style="background:var(--ink)">
+        <div style="position:absolute;inset:0;background:url('pawsport-assets/travel-dongshan-sunset.jpg') center/cover;opacity:.14"></div>
+        <div class="relative z-10"><h2 class="text-3xl font-bold text-white mb-3">Your pet deserves a feature spot too.</h2><p class="text-white/60 mb-6">Create your memory and join the community.</p><button onclick="showPage('create')" class="px-8 py-3 rounded-full font-semibold text-sm text-white hover:opacity-90 transition" style="background:var(--gold)">Create Now &rarr;</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SHOP ════════════════════════════════════════ -->
+<section id="page-shop" class="page-section hidden">
+  <div class="pt-24 pb-16">
+    <div class="relative py-16 overflow-hidden text-center"><div style="position:absolute;inset:0;background:url('pawsport-assets/travel-5.jpg') center/cover;opacity:.1"></div><div class="relative z-10"><p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:var(--gold)">Pet Travel Shop</p><h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-3">Gear Up Together</h1><p class="text-gray-500 text-lg">Everything your companion needs for the next adventure.</p></div></div>
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-14">
+        <div class="rounded-3xl p-7 text-center cursor-pointer group hover:scale-[1.02] transition-transform" style="background:#F0EDE6"><div class="text-5xl mb-3 group-hover:scale-110 transition-transform inline-block">&#x1F392;</div><h3 class="font-bold text-gray-900 text-lg mb-1">Pet Travel Gear</h3><p class="text-sm text-gray-500">Carriers, harnesses, portable bowls</p></div>
+        <div class="rounded-3xl p-7 text-center cursor-pointer group hover:scale-[1.02] transition-transform" style="background:#FDF0F4"><div class="text-5xl mb-3 group-hover:scale-110 transition-transform inline-block">&#x1F4D6;</div><h3 class="font-bold text-gray-900 text-lg mb-1">Printed Memory Books</h3><p class="text-sm text-gray-500">Your WanderPaws journal, hardcover</p></div>
+        <div class="rounded-3xl p-7 text-center cursor-pointer group hover:scale-[1.02] transition-transform" style="background:#F0F4FD"><div class="text-5xl mb-3 group-hover:scale-110 transition-transform inline-block">&#x1F381;</div><h3 class="font-bold text-gray-900 text-lg mb-1">Custom Gifts</h3><p class="text-sm text-gray-500">Photo frames, mugs, keychains</p></div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+        <div class="pc bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm"><div class="aspect-square flex items-center justify-center text-6xl" style="background:#EBF4FF">&#x1F392;</div><div class="p-4"><p class="font-semibold text-gray-800 text-sm">Airline Carrier</p><p class="font-bold mt-2 text-sm">$49.99</p><button class="mt-2 w-full text-white text-xs py-2 rounded-xl" style="background:var(--ink)">Shop &rarr;</button></div></div>
+        <div class="pc bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm"><div class="aspect-square" style="height:160px;overflow:hidden"><img src="pawsport-assets/hero.jpg" class="w-full h-full object-cover"/></div><div class="p-4"><p class="font-semibold text-gray-800 text-sm">Softcover Journal</p><p class="font-bold mt-2 text-sm">$18.99</p><button class="mt-2 w-full text-white text-xs py-2 rounded-xl" style="background:var(--gold)">Shop &rarr;</button></div></div>
+        <div class="pc bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm"><div class="aspect-square" style="height:160px;overflow:hidden"><img src="pawsport-assets/cat-1.jpg" class="w-full h-full object-cover"/></div><div class="p-4"><p class="font-semibold text-gray-800 text-sm">Custom Photo Frame</p><p class="font-bold mt-2 text-sm">$24.99</p><button class="mt-2 w-full text-white text-xs py-2 rounded-xl" style="background:var(--gold)">Shop &rarr;</button></div></div>
+        <div class="pc bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm"><div class="aspect-square" style="height:160px;overflow:hidden"><img src="pawsport-assets/dog-1.jpg" class="w-full h-full object-cover"/></div><div class="p-4"><p class="font-semibold text-gray-800 text-sm">Hardcover Book</p><p class="font-bold mt-2 text-sm">$48.99</p><button class="mt-2 w-full text-white text-xs py-2 rounded-xl" style="background:var(--gold)">Shop &rarr;</button></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:var(--ink)" class="text-white">
+  <div class="max-w-6xl mx-auto px-5 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="flex items-center gap-2.5"><span>&#x1F43E;</span><span class="font-bold text-lg" style="font-family:'Playfair Display',serif">WanderPaws</span></div>
+    <div class="flex flex-wrap gap-6 text-sm text-white/45 justify-center">
+      <button onclick="showModal('privacy')" class="hover:text-white transition">Privacy Policy</button>
+      <button onclick="showModal('terms')" class="hover:text-white transition">Terms of Service</button>
+      <span>hello@wanderpaws.ai</span>
+    </div>
+    <p class="text-xs text-white/25">&copy; 2025 WanderPaws</p>
+  </div>
+</footer>
+
+<!-- PET LETTER MODAL -->
+<div id="letter-modal">
+  <div class="letter-paper">
+    <button onclick="closeLetter()" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:18px;cursor:pointer;color:#999">&#x2715;</button>
+    <div class="stamp-widget mb-6 float-right ml-4" style="color:var(--gold)">
+      <span class="text-lg">&#x1F43E;</span>
+      <span class="text-xs font-bold block mt-0.5">WANDERPAWS</span>
+      <span class="text-xs opacity-60" id="letter-stamp-date">JUNE 2025</span>
+    </div>
+    <div class="mb-6"><p class="text-xs text-gray-400 uppercase tracking-widest">A letter for you, from</p><p id="letter-from" class="font-bold mt-1" style="font-family:'Caveat',cursive;font-size:24px;color:var(--ink)">Mochi &#x1F431;</p></div>
+    <div style="font-family:'Caveat',cursive;font-size:17px;line-height:1.9;color:#3a3530;clear:both">
+      <p>Dear Hooman,</p><br>
+      <p>I heard you watched the sunset at Dongshan Island without me.</p><br>
+      <p>The whole sea turned orange. The sky was on fire. And you just STOOD THERE. Alone. With your phone.</p><br>
+      <p>I would have sat in your lap. I would have been perfectly warm. I would have looked incredible against that orange light and you know it.</p><br>
+      <p id="letter-note" style="color:var(--gold)"></p><br>
+      <p>Next time, wake me up. I'll be grumpy for exactly 90 seconds and then I'll be fine.</p><br>
+      <p>With all my fur and most of my forgiveness,</p><br>
+      <p id="letter-sign" style="font-size:22px;font-weight:600">Mochi &#x1F43E;</p>
+      <p class="text-xs mt-1" style="color:#bbb;font-family:'Inter',sans-serif">(The sunrise did look beautiful though. You took good photos.)</p>
+    </div>
+    <div class="flex gap-3 mt-8 pt-5 border-t border-gray-100">
+      <button onclick="closeLetter()" class="flex-1 py-2.5 rounded-xl text-sm font-semibold border border-gray-200 hover:bg-gray-50 transition">Close</button>
+      <button class="flex-1 py-2.5 rounded-xl text-sm font-semibold text-white hover:opacity-90 transition" style="background:var(--gold)">Save Letter &#x1F4EE;</button>
+    </div>
+  </div>
+</div>
+
+<!-- LEGAL MODAL -->
+<div id="modal-overlay" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm" onclick="if(event.target===this)hideModal()">
+  <div class="bg-white rounded-3xl max-w-lg w-full p-8 max-h-[80vh] overflow-y-auto shadow-2xl">
+    <div class="flex justify-between items-center mb-5"><h2 id="modal-title" class="text-xl font-bold text-gray-900" style="font-family:'Playfair Display',serif"></h2><button onclick="hideModal()" class="text-gray-400 hover:text-gray-700 text-xl"><i class="fa fa-times"></i></button></div>
+    <div id="modal-body" class="text-gray-600 text-sm leading-relaxed space-y-3"></div>
+  </div>
+</div>
+
+<script>
+// ── Pages ─────────────────────────────────────────
+const PAGES=['home','create','memorybook','footprint','community','shop'];
+let curPage='home';
+function showPage(name){
+  PAGES.forEach(p=>{const el=document.getElementById('page-'+p);if(el)el.classList.add('hidden');});
+  const t=document.getElementById('page-'+name);if(t)t.classList.remove('hidden');
+  curPage=name;
+  if(name==='footprint') document.dispatchEvent(new Event('footprintShown'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  const nb=document.getElementById('nav-'+name);if(nb)nb.classList.add('active');
+  setNavStyle();window.scrollTo({top:0,behavior:'smooth'});setTimeout(runSR,120);
+}
+function toggleMenu(){document.getElementById('mobile-menu').classList.toggle('hidden');}
+
+// ── Navbar ────────────────────────────────────────
+const navbar=document.getElementById('navbar'),logoTxt=document.getElementById('logo-txt');
+const navCta=document.getElementById('nav-cta'),hamIcon=document.getElementById('ham-icon');
+function setNavStyle(){
+  const dark=curPage==='home'&&window.scrollY<60;
+  navbar.classList.toggle('solid',!dark);
+  logoTxt.style.color=dark?'white':'var(--ink)';
+  document.querySelectorAll('.nav-btn').forEach(b=>{if(!b.classList.contains('active'))b.style.color=dark?'rgba(255,255,255,.8)':'#6B7280';});
+  navCta.style.color=dark?'white':'var(--ink)';
+  navCta.style.borderColor=dark?'rgba(255,255,255,.3)':'rgba(0,0,0,.15)';
+  hamIcon.style.color=dark?'white':'var(--ink)';
+}
+window.addEventListener('scroll',()=>{setNavStyle();runSR();if(curPage==='home')checkSections();},{passive:true});
+setNavStyle();
+
+// ── Hero parallax (scroll + mouse) ────────────────
+const heroBg=document.getElementById('hero-bg');
+document.getElementById('hero').addEventListener('mousemove',e=>{
+  const rx=(e.clientX/window.innerWidth-.5)*10,ry=(e.clientY/window.innerHeight-.5)*10;
+  heroBg.style.transform='scale(1.07) translate('+rx+'px,'+ry+'px)';
+},{passive:true});
+window.addEventListener('scroll',()=>{
+  const sy=window.scrollY;
+  if(sy<window.innerHeight&&heroBg){
+    heroBg.style.transform='scale(1.07) translateY('+(sy*.35)+'px)';
+  }
+},{passive:true});
+setTimeout(()=>{const w=document.getElementById('thought-wrap');if(w)w.classList.remove('hidden');},2800);
+
+// ── Cursor & trail ────────────────────────────────
+const cursor=document.getElementById('cursor');
+let lastTrail=0;
+document.addEventListener('mousemove',e=>{
+  cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';
+  const now=Date.now();if(now-lastTrail>110){addTrail(e.clientX,e.clientY);lastTrail=now;}
+},{passive:true});
+document.addEventListener('mouseover',e=>{cursor.textContent=e.target.closest('button,a,[onclick],.gc,.ba-wrap,.pc,.dz,.polaroid')?'✨':'🐾';});
+function addTrail(x,y){
+  const el=document.createElement('span'),r=(Math.random()*40-20).toFixed(0);
+  el.textContent='🐾';el.style.cssText='position:fixed;left:'+(x-8)+'px;top:'+(y-8)+'px;font-size:13px;pointer-events:none;z-index:9990;opacity:.55;transition:opacity .75s,transform .75s;transform:rotate('+r+'deg)';
+  document.body.appendChild(el);requestAnimationFrame(()=>{el.style.opacity='0';el.style.transform='rotate('+r+'deg) translateY(-12px)';});
+  setTimeout(()=>el.remove(),850);
+}
+
+// ── Scroll reveal ─────────────────────────────────
+function runSR(){document.querySelectorAll('.sr:not(.on)').forEach(el=>{if(el.getBoundingClientRect().top<window.innerHeight*.9)el.classList.add('on');});}
+runSR();
+
+// ── Section scroll triggers ───────────────────────
+let sunriseFired=false,mapFired=false;
+function checkSections(){
+  // Sunrise counter
+  const ss=document.getElementById('sunrise-section');
+  if(ss&&!sunriseFired&&ss.getBoundingClientRect().top<window.innerHeight*.75){
+    sunriseFired=true;
+    const orb=document.getElementById('sun-orb');if(orb)orb.style.animationPlayState='running';
+    animateCount(document.getElementById('count-num'),0,47,1800);
+  }
+  // Map flight paths
+  const ms=document.getElementById('dest-map-section');
+  if(ms&&!mapFired&&ms.getBoundingClientRect().top<window.innerHeight*.8){
+    mapFired=true;
+    setTimeout(()=>document.querySelectorAll('.fp').forEach((p,i)=>setTimeout(()=>p.classList.add('draw'),i*280)),200);
+    // Staggered polaroid entrance
+    document.querySelectorAll('.polaroid').forEach((card,i)=>{
+      card.style.opacity='0';card.style.transform+=' translateY(20px)';
+      setTimeout(()=>{card.style.transition='opacity .5s ease,transform .5s ease,box-shadow .3s';card.style.opacity='1';card.style.transform=card.style.transform.replace(' translateY(20px)','');},i*120+400);
+    });
+  }
+}
+checkSections();
+
+function animateCount(el,start,end,duration){
+  if(!el)return;
+  const step=Math.ceil((end-start)/(duration/30));
+  let cur=start;
+  const iv=setInterval(()=>{cur=Math.min(end,cur+step);el.textContent=cur;if(cur>=end)clearInterval(iv);},30);
+}
+
+// ── Polaroid stamp ────────────────────────────────
+function stampCard(card){
+  const badge=card.querySelector('.stamp-badge');
+  if(badge){badge.classList.add('stamped');badge.style.opacity='1';}
+  card.style.transform='rotate(0deg) scale(1.1)';
+  setTimeout(()=>{card.style.transform='rotate('+card.style.getPropertyValue('--rot')+')';},1500);
+}
+
+// ── BA slider ─────────────────────────────────────
+const baEl=document.getElementById('ba'),baAfter=document.getElementById('ba-after');
+const baLine=document.getElementById('ba-line'),baKnob=document.getElementById('ba-knob');
+let dragging=false;
+function setBA(x){const r=baEl.getBoundingClientRect(),p=Math.max(2,Math.min(98,((x-r.left)/r.width)*100));baAfter.style.clipPath='inset(0 '+(100-p)+'% 0 0)';baLine.style.left=p+'%';baKnob.style.left=p+'%';baKnob.style.transform='translate(-50%,-50%)';}
+baEl.addEventListener('mousedown',e=>{dragging=true;setBA(e.clientX);});
+baEl.addEventListener('touchstart',e=>{dragging=true;setBA(e.touches[0].clientX);},{passive:true});
+document.addEventListener('mousemove',e=>{if(dragging)setBA(e.clientX);},{passive:true});
+document.addEventListener('touchmove',e=>{if(dragging)setBA(e.touches[0].clientX);},{passive:true});
+document.addEventListener('mouseup',()=>dragging=false);document.addEventListener('touchend',()=>dragging=false);
+let baP=0;const baAnim=setInterval(()=>{baP=Math.min(50,baP+2);setBA(baEl.getBoundingClientRect().left+baEl.offsetWidth*baP/100);if(baP>=50)clearInterval(baAnim);},18);
+
+// ── Scene chips ───────────────────────────────────
+document.querySelectorAll('.sc').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.sc').forEach(x=>x.classList.remove('active'));c.classList.add('active');}));
+
+// ── Upload ────────────────────────────────────────
+function handleFile(input,prevId,phId){
+  const file=input.files[0];if(!file)return;
+  if(!['image/jpeg','image/png'].includes(file.type)){alert('JPG or PNG only.');return;}
+  if(file.size>10*1024*1024){alert('Max 10MB.');return;}
+  const reader=new FileReader();
+  reader.onload=e=>{const p=document.getElementById(prevId);p.src=e.target.result;p.classList.remove('hidden');document.getElementById(phId).classList.add('hidden');};
+  reader.readAsDataURL(file);
+}
+['zone-travel','zone-pet'].forEach(id=>{
+  const z=document.getElementById(id),isTr=id==='zone-travel';
+  z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('ov');});
+  z.addEventListener('dragleave',()=>z.classList.remove('ov'));
+  z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('ov');const f=e.dataTransfer.files[0];if(!f)return;const dt=new DataTransfer();dt.items.add(f);const inp=document.getElementById(isTr?'inp-t':'inp-p');inp.files=dt.files;handleFile(inp,isTr?'prev-t':'prev-p',isTr?'ph-t':'ph-p');});
+});
+
+// ── Generate ──────────────────────────────────────
+const PRG=['Analyzing your photos...','Detecting light and depth...','Placing your pet naturally...','Matching shadows...','Finishing your memory...'];
+let busy=false;
+function generatePhoto(){
+  if(busy)return;busy=true;
+  const btn=document.getElementById('gen-btn'),bi=document.getElementById('btn-i'),bt=document.getElementById('btn-t');
+  const pw=document.getElementById('prg-wrap'),pb=document.getElementById('prg-bar'),pp=document.getElementById('prg-pct'),pl=document.getElementById('prg-lbl');
+  btn.disabled=true;btn.style.opacity='.65';bi.innerHTML='<i class="fa fa-circle-o-notch spin"></i>';bt.textContent='Working the magic...';
+  document.getElementById('result').classList.add('hidden');pw.classList.remove('hidden');
+  const cat=document.createElement('div');cat.className='wcat';cat.textContent='🐱';document.body.appendChild(cat);setTimeout(()=>cat.remove(),2800);
+  let pv=0,mi=0;
+  const iv=setInterval(()=>{pv=Math.min(94,pv+Math.random()*15+4);pb.style.width=pv+'%';pp.textContent=Math.round(pv)+'%';if(mi<PRG.length-1&&pv>(mi+1)*20){mi++;pl.textContent=PRG[mi];}},370);
+  const chip=document.querySelector('.sc.active');
+  const grad=chip?chip.dataset.grad:'linear-gradient(145deg,#FF6B35,#F5C842)';
+  const emoji=chip?chip.dataset.emoji:'🌅🐾';
+  setTimeout(()=>{
+    clearInterval(iv);pb.style.width='100%';pp.textContent='100%';pl.textContent='Done!';
+    setTimeout(()=>{
+      pw.classList.add('hidden');
+      const ri=document.getElementById('result-img');ri.style.background=grad;
+      ri.innerHTML='<span style="font-size:76px">'+emoji+'</span><div style="position:absolute;bottom:12px;right:14px;background:rgba(0,0,0,.42);backdrop-filter:blur(4px);color:white;font-size:11px;padding:4px 11px;border-radius:20px">✨ AI Generated</div>';
+      document.getElementById('result').classList.remove('hidden');
+      document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
+      btn.disabled=false;btn.style.opacity='1';bi.textContent='✨';bt.textContent='Generate Together';busy=false;launchConfetti();
+    },350);
+  },2800);
+}
+function launchConfetti(){
+  const cols=['#C8A469','#F0E0C0','#F5C842','#FF6B35','#f43f5e','#a78bfa'];
+  for(let i=0;i<70;i++){const el=document.createElement('div');el.className='cf';el.style.cssText='left:'+Math.random()*100+'vw;top:-8px;width:'+(Math.random()*7+4)+'px;height:'+(Math.random()*7+4)+'px;background:'+cols[Math.floor(Math.random()*cols.length)]+';border-radius:'+(Math.random()>.5?'50%':'3px')+';animation-duration:'+(Math.random()*1.8+1.4)+'s;animation-delay:'+(Math.random()*.4)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),3500);}
+}
+function addToBook(){
+  const n=document.createElement('div');n.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:14px 24px;border-radius:40px;font-size:14px;font-weight:600;z-index:999;box-shadow:0 8px 32px rgba(0,0,0,.3);animation:fadeIn .3s ease;white-space:nowrap';
+  n.textContent='📖 Added to your Memory Book!';document.body.appendChild(n);
+  setTimeout(()=>{n.style.opacity='0';n.style.transition='opacity .4s';setTimeout(()=>n.remove(),400);},2500);
+  setTimeout(()=>showPage('memorybook'),2000);
+}
+
+// ── Pet Letter ────────────────────────────────────
+function openLetter(){
+  const nm=document.getElementById('pet-name').value||'Mochi';
+  const note=document.getElementById('pet-note').value;
+  document.getElementById('letter-from').textContent=nm+' 🐱';
+  document.getElementById('letter-sign').textContent=nm+' 🐾';
+  document.getElementById('letter-stamp-date').textContent=new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'}).toUpperCase();
+  document.getElementById('letter-note').textContent=note?'"'+note+'"':'';
+  document.getElementById('letter-modal').classList.add('show');document.body.style.overflow='hidden';
+}
+function closeLetter(){document.getElementById('letter-modal').classList.remove('show');document.body.style.overflow='';}
+
+// ── Memory Book ───────────────────────────────────
+const chapters=[
+  {photo:'pawsport-assets/travel-dongshan-sunset.jpg',stamp:'🌅',s1:'DONGSHAN',s2:'FUJIAN',pet:'🐱',date:'2024',loc:'东山岛, Fujian',ch:'Chapter 01',title:'"The Island That Set the Sky on Fire"',body:'The sun dropped below the island horizon and the whole sea turned molten orange. Fishing boats drifted across the burning water like brushstrokes on silk.<br><br>I stood there completely alone, and the beauty of it made the aloneness bigger. That is when I understood why I was building this.',thought:'"You stood at the edge of the world and you didn\'t think to put me in a bag?! I fit in bags. I have ALWAYS fit in bags. 🐾"',img:'pawsport-assets/cat-1.jpg',cap:'Mochi missed the golden hour 🌅'},
+  {photo:'pawsport-assets/travel-shenyang-ice.jpg',stamp:'❄️',s1:'SHENYANG',s2:'LIAONING',pet:'🐶',date:'December 2024',loc:'浑河公园, Shenyang',ch:'Chapter 02',title:'"The River That Froze Solid"',body:'The Hunhe River was completely frozen. I walked out onto the ice, pieces of it jagged and translucent around my feet, and the city glowed gold behind me in the last light of the day.<br><br>Biscuit would have slid across this ice like he invented sliding. I would have filmed the entire thing.',thought:'"ICE. You were standing on ICE. I could have slid on that ice for literally the rest of my life. You owe me. 🐾"',img:'pawsport-assets/dog-1.jpg',cap:'Biscuit was robbed ❄️'},
+  {photo:'pawsport-assets/travel-guishan-lighthouse.jpg',stamp:'⛵',s1:'GUISHAN',s2:'ZHUHAI',pet:'🐱',date:'April 2026',loc:'桂山岛, Zhuhai',ch:'Chapter 03',title:'"Between Two Lighthouses"',body:'Standing on the harbor walkway, the two lighthouses framed the entrance to open sea. Cargo ships moved through the gap like slow giants.<br><br>There was a piano on a yacht nearby. I played it with the sea behind me and felt impossibly cinematic. Mochi would have knocked the sheet music overboard.',thought:'"A PIANO. On a BOAT. And you played it without me WITNESSING IT?! I would have sat on the keys. I make excellent music. 🐾"',img:'pawsport-assets/cat-1.jpg',cap:'Mochi missed her concert debut ⛵'},
+  {photo:'pawsport-assets/travel-guangzhou-cathedral.jpg',stamp:'⛪',s1:'GUANGZHOU',s2:'GUANGDONG',pet:'🐱',date:'2024',loc:'石室圣心大教堂, Guangzhou',ch:'Chapter 04',title:'"The Cathedral in the Rain"',body:'The twin Gothic spires of Guangzhou\'s Sacred Heart Cathedral reach up like two stone prayers. I stood in the square in my floral dress, transparent umbrella catching the soft light.<br><br>Everything felt ancient and unhurried. Luna would have completely ignored the architecture and sat directly in the best patch of courtyard sunlight.',thought:'"A CHURCH? Full of sun spots and stone floors? And you stood outside getting rained on? Luna would have found the warmest pew in seconds. Priorities. 🐾"',img:'pawsport-assets/cat-2.jpg',cap:'Luna would have found the best sunspot ⛪'},
+  {photo:'pawsport-assets/hcm-skyline.jpg',stamp:'🛵',s1:'SAIGON',s2:'VIETNAM',pet:'🐱',date:'Ho Chi Minh City',loc:'District 1, Ho Chi Minh City',ch:'Chapter 05',title:'"A City Written in Coffee and Motorbikes"',body:'Morning starts at Ben Thanh Market, where the clock tower, wet streets, and fruit stalls wake up before the heat arrives.<br><br>By afternoon the whole city feels like a moving postcard: iced coffee in tiny glasses, old yellow walls, scooter rivers, and the Saigon River catching the last pink light.',thought:'"You went to a city full of snacks, warm pavements, and tiny cafe chairs without me? I would have supervised every bowl of pho. Professionally. 🐾"',img:'pawsport-assets/cat-1.jpg',cap:'Mochi wanted the window seat to Saigon 🛵'},
+];
+let curCh=0;
+let bookFlipBusy=false;
+function renderChapter(i){
+  const c=chapters[i];
+  document.getElementById('book-photo').src=c.photo;
+  document.getElementById('book-stamp').innerHTML='<span class="text-xl">'+c.stamp+'</span><span class="text-xs font-bold block mt-0.5">'+c.s1+'</span><span class="text-xs opacity-70">'+c.s2+'</span>';
+  document.getElementById('book-pet-overlay').textContent=c.pet;
+  document.getElementById('book-date').textContent=c.date;
+  document.getElementById('book-location').textContent=c.loc;
+  document.getElementById('book-chapter-num').textContent=c.ch;
+  document.getElementById('book-title').textContent=c.title;
+  document.getElementById('book-body').innerHTML=c.body;
+  document.getElementById('book-pet-thought').textContent=c.thought;
+  document.getElementById('book-pet-img').src=c.img;
+  document.getElementById('book-pet-caption').textContent=c.cap;
+  document.getElementById('page-counter').textContent='Chapter '+(i+1)+' of '+chapters.length;
+  document.getElementById('btn-prev').disabled=i===0;
+  document.getElementById('btn-next').disabled=i===chapters.length-1;
+}
+function goChapter(nextIndex,dir){
+  if(bookFlipBusy||nextIndex<0||nextIndex>=chapters.length||nextIndex===curCh)return;
+  const pages=document.getElementById('book-pages');
+  bookFlipBusy=true;
+  if(pages){pages.classList.remove('turn-next','turn-prev');void pages.offsetWidth;pages.classList.add(dir==='prev'?'turn-prev':'turn-next');}
+  setTimeout(()=>{curCh=nextIndex;renderChapter(curCh);},230);
+  setTimeout(()=>{if(pages)pages.classList.remove('turn-next','turn-prev');bookFlipBusy=false;},600);
+}
+function nextPage(){goChapter(curCh+1,'next');}
+function prevPage(){goChapter(curCh-1,'prev');}
+renderChapter(0);
+document.querySelectorAll('.chapter-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.chapter-btn').forEach(b=>{b.style.background='';b.style.color='#6B7280';b.style.borderColor='#E5E7EB';});
+  btn.style.background='var(--ink)';btn.style.color='white';btn.style.borderColor='var(--ink)';
+  const ch=parseInt(btn.dataset.ch),nextIndex=ch===0?0:ch-1;
+  goChapter(nextIndex,nextIndex<curCh?'prev':'next');
+}));
+
+const hcmPages=[
+  {
+    img:'pawsport-assets/hcm-market.jpg',
+    tag:'Stop 01 / Morning Market',
+    title:'Ben Thanh before the heat',
+    note:'Start in District 1 while the city is still soft around the edges.',
+    body:'从滨城市场开始，把咖啡香、摩托车声和法式老建筑都收进一本小册子。白天看街巷的热闹，傍晚去西贡河边等灯亮起来。'
+  },
+  {
+    img:'pawsport-assets/hcm-coffee.jpg',
+    tag:'Stop 02 / Cafe Pause',
+    title:'Condensed milk, slow minutes',
+    note:'A tiny table, a tall glass of iced coffee, and one quiet page in the middle of the noise.',
+    body:'午后适合钻进咖啡馆：点一杯 ca phe sua da，让冰块慢慢化开。胡志明的节奏很快，但咖啡时间可以很慢，像在旅行中偷偷夹进一张书签。'
+  },
+  {
+    img:'pawsport-assets/hcm-night.jpg',
+    tag:'Stop 03 / Saigon River',
+    title:'When the river turns on its lights',
+    note:'Save the river walk for blue hour, when the skyline starts to glow.',
+    body:'傍晚去西贡河边散步最舒服。城市的热气退下去，桥、船和高楼的灯一点点亮起来，适合把一天的照片翻到最闪的一页。'
+  },
+  {
+    img:'pawsport-assets/hcm-pink-church.jpg',
+    tag:'Stop 04 / Old Saigon',
+    title:'Post office, cathedral, yellow walls',
+    note:'A soft landing among colonial facades, shaded streets, and postcard colors.',
+    body:'最后留给老西贡：中央邮局、红教堂一带和街角的黄色外墙。这里适合慢慢拍，也适合想象宠物趴在包里一起看人来人往。'
+  }
+];
+let curHcm=0;
+function renderHcmPage(i){
+  const p=hcmPages[i],card=document.getElementById('hcm-postcard');
+  if(!p||!card)return;
+  card.classList.remove('turning');void card.offsetWidth;card.classList.add('turning');
+  setTimeout(()=>{
+    document.getElementById('hcm-page-img').src=p.img;
+    document.getElementById('hcm-page-tag').textContent=p.tag;
+    document.getElementById('hcm-page-title').textContent=p.title;
+    document.getElementById('hcm-page-note').textContent=p.note;
+    document.getElementById('hcm-page-body').textContent=p.body;
+    document.getElementById('hcm-counter').textContent='Page '+(i+1)+' of '+hcmPages.length;
+    document.querySelectorAll('.hcm-chip').forEach((b,idx)=>{
+      b.classList.toggle('active',idx===i);
+      b.classList.toggle('text-gray-600',idx!==i);
+    });
+  },180);
+  setTimeout(()=>card.classList.remove('turning'),560);
+}
+function hcmNext(){curHcm=(curHcm+1)%hcmPages.length;renderHcmPage(curHcm);}
+function hcmPrev(){curHcm=(curHcm-1+hcmPages.length)%hcmPages.length;renderHcmPage(curHcm);}
+document.querySelectorAll('.hcm-chip').forEach(btn=>btn.addEventListener('click',()=>{curHcm=parseInt(btn.dataset.hcm);renderHcmPage(curHcm);}));
+
+// ── Likes ─────────────────────────────────────────
+function toggleLike(btn){const ic=btn.querySelector('i'),on=ic.classList.contains('fa-heart');ic.classList.toggle('fa-heart',!on);ic.classList.toggle('fa-heart-o',on);btn.classList.toggle('text-red-500',!on);btn.classList.toggle('text-gray-400',on);}
+
+// ── Modals ────────────────────────────────────────
+const MODALS={privacy:{title:'Privacy Policy',body:'<p><strong>Last updated: June 2025</strong></p><p>All uploaded images are automatically deleted within 24 hours.</p>'},terms:{title:'Terms of Service',body:'<p>Upload only images you own. Personal use only.</p>'},cookies:{title:'Cookie Policy',body:'<p>Essential cookies only.</p>'}};
+function showModal(t){const m=MODALS[t];if(!m)return;document.getElementById('modal-title').textContent=m.title;document.getElementById('modal-body').innerHTML=m.body;document.getElementById('modal-overlay').classList.remove('hidden');}
+function hideModal(){document.getElementById('modal-overlay').classList.add('hidden');}
+</script>
+</body>
+</html>
